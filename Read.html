@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공무원 영어 기출 지문 구조 파악 | 1~4주차</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff;--bg2:#f7f8fa;--bg3:#eef1f6;--bg4:#e3e8f2;
+  --text:#1a1a1a;--text2:#4a5568;--text3:#8a9ab0;
+  --border:#dde3ef;--border2:#c4ccd8;
+  --blue:#1a5fb4;--blue-l:#e0ebff;--blue-d:#0d3b7a;
+  --green:#2d8a4e;--green-l:#d6f5e3;--green-d:#1a5230;
+  --red:#c0392b;--red-l:#fde8e6;--red-d:#7b2218;
+  --amber:#c17d11;--amber-l:#fef3d0;--amber-d:#6e4700;
+  --purple:#6240c8;--purple-l:#ede8fd;--purple-d:#3a2080;
+  --teal:#1c7a6e;--teal-l:#d4f5f0;--teal-d:#0d4a44;
+  --coral:#b5440e;--coral-l:#fde8dc;--coral-d:#6e2800;
+  --pink:#a0267a;--pink-l:#fce8f4;--pink-d:#601648;
+  --gray:#5f6470;--gray-l:#f0f2f5;--gray-d:#2c2f36;
+  --r:12px;--r2:8px;--r3:24px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1f26;--bg2:#242830;--bg3:#2c303a;--bg4:#343844;
+    --text:#eef0f4;--text2:#9aa0b0;--text3:#60687a;
+    --border:#333848;--border2:#464e60;
+    --blue:#4a9eff;--blue-l:#0d2040;--blue-d:#a8d4ff;
+    --green:#4dbd74;--green-l:#0d2818;--green-d:#a8e8c0;
+    --red:#e85c50;--red-l:#2c0e0c;--red-d:#f8b0aa;
+    --amber:#e8a030;--amber-l:#2a1a00;--amber-d:#f8d080;
+    --purple:#9070e8;--purple-l:#1e1440;--purple-d:#c8b8ff;
+    --teal:#30c0a8;--teal-l:#061e1c;--teal-d:#90e0d4;
+    --coral:#e0703a;--coral-l:#2a1208;--coral-d:#f8b890;
+    --pink:#d060a8;--pink-l:#240e1c;--pink-d:#f4a8d8;
+    --gray-l:#2a2d34;--gray-d:#c8ccd4;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* ── HEADER ── */
+.header{background:linear-gradient(135deg,#1c7a6e 0%,#1a5fb4 100%)}
+.hdr-top{padding:16px 20px 12px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hdr-title h1{font-size:20px;font-weight:700;color:#fff}
+.hdr-title p{font-size:12px;color:rgba(255,255,255,.72);margin-top:2px}
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog-bar{width:110px;height:8px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.prog-fill{height:8px;background:#fff;border-radius:10px;transition:width .4s}
+.prog-label{font-size:12px;color:rgba(255,255,255,.8);white-space:nowrap}
+
+/* ── PASSAGE NAV ── */
+.pass-nav{display:flex;overflow-x:auto;gap:0;background:rgba(0,0,0,.2);scrollbar-width:none}
+.pass-nav::-webkit-scrollbar{display:none}
+.pnav{flex:none;padding:10px 16px;border:none;background:transparent;color:rgba(255,255,255,.65);font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .15s}
+.pnav:hover{color:#fff;background:rgba(255,255,255,.08)}
+.pnav.active{color:#fff;border-bottom-color:#fff;background:rgba(255,255,255,.12)}
+.pnav .pn{font-size:10px;display:block;opacity:.7;margin-bottom:1px}
+
+/* ── LAYOUT ── */
+.content{max-width:920px;margin:0 auto;padding:16px 13px 80px}
+.pass-view{display:none}
+.pass-view.active{display:block}
+
+/* ── PASS HEADER ── */
+.pass-hdr{border-radius:var(--r);padding:18px 20px;margin-bottom:14px;display:flex;align-items:flex-start;gap:14px}
+.pass-icon{width:50px;height:50px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.pass-hdr-txt h2{font-size:18px;font-weight:700}
+.pass-hdr-txt p{font-size:13px;margin-top:3px;opacity:.8}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:var(--r3);margin-top:6px;margin-right:4px}
+
+/* ── ORIGINAL PASSAGE ── */
+.orig-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.card-title{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.orig-text{font-size:14px;line-height:2;color:var(--text);background:var(--bg2);border-radius:var(--r2);padding:16px 18px;border-left:4px solid var(--teal)}
+
+/* ── SENTENCE ANALYSIS TABLE ── */
+.analysis-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:12px;overflow-x:auto}
+.sent-table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+.sent-table th{padding:9px 10px;text-align:left;font-weight:700;font-size:12px;white-space:nowrap;border:1px solid var(--border)}
+.sent-table td{padding:9px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.65}
+.sent-table tr:nth-child(even) td{background:var(--bg2)}
+.th-form{background:var(--teal);color:#fff}
+.th-sent{background:var(--bg3);color:var(--text2)}
+.th-s{background:var(--blue-l);color:var(--blue-d)}
+.th-v{background:var(--green-l);color:var(--green-d)}
+.th-o{background:var(--amber-l);color:var(--amber-d)}
+.th-c{background:var(--purple-l);color:var(--purple-d)}
+.th-m{background:var(--gray-l);color:var(--gray-d)}
+.tag-form{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--r3);white-space:nowrap}
+.f1{background:var(--teal-l);color:var(--teal-d)}
+.f2{background:var(--purple-l);color:var(--purple-d)}
+.f3{background:var(--blue-l);color:var(--blue-d)}
+.f4{background:var(--amber-l);color:var(--amber-d)}
+.f5{background:var(--coral-l);color:var(--coral-d)}
+.tag-s{color:var(--blue);font-weight:700;font-size:12px}
+.tag-v{color:var(--green);font-weight:700;font-size:12px}
+.tag-o{color:var(--amber-d);font-weight:700;font-size:12px}
+.tag-c{color:var(--purple);font-weight:700;font-size:12px}
+.tag-m{color:var(--text3);font-weight:600;font-size:12px}
+
+/* ── COLOR LEGEND ── */
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+
+/* ── LOGIC FLOW ── */
+.flow-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.flow-wrap{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.flow-row{display:flex;align-items:stretch;gap:0}
+.flow-node{flex:1;padding:12px 14px;border-radius:var(--r2);text-align:center;min-width:0}
+.flow-node .fn-role{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;opacity:.8}
+.flow-node .fn-text{font-size:13px;font-weight:600;line-height:1.5}
+.flow-node .fn-conn{font-size:11px;margin-top:5px;opacity:.75;font-style:italic}
+.flow-arrow-v{display:flex;align-items:center;justify-content:center;padding:4px 0;font-size:20px;color:var(--text3)}
+.flow-arrow-h{display:flex;align-items:center;padding:0 6px;font-size:18px;color:var(--text3)}
+.fn-intro{background:var(--teal-l);border:1.5px solid var(--teal);color:var(--teal-d)}
+.fn-dev{background:var(--blue-l);border:1.5px solid var(--blue);color:var(--blue-d)}
+.fn-turn{background:var(--amber-l);border:1.5px solid var(--amber);color:var(--amber-d)}
+.fn-conc{background:var(--green-l);border:1.5px solid var(--green);color:var(--green-d)}
+.fn-ex{background:var(--purple-l);border:1.5px solid var(--purple);color:var(--purple-d)}
+.fn-add{background:var(--coral-l);border:1.5px solid var(--coral);color:var(--coral-d)}
+.fn-prob{background:var(--red-l);border:1.5px solid var(--red);color:var(--red-d)}
+
+/* ── KEY STRUCTURES ── */
+.key-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.key-item{background:var(--bg2);border-left:4px solid var(--blue);border-radius:0 var(--r2) var(--r2) 0;padding:11px 14px;margin-bottom:10px}
+.key-item .ki-label{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:5px}
+.key-item .ki-sent{font-size:13px;color:var(--text);font-style:italic;line-height:1.7;margin-bottom:6px}
+.ki-analysis{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ki-tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--r3)}
+.ki-s{background:var(--blue-l);color:var(--blue-d)}
+.ki-v{background:var(--green-l);color:var(--green-d)}
+.ki-o{background:var(--amber-l);color:var(--amber-d)}
+.ki-c{background:var(--purple-l);color:var(--purple-d)}
+.ki-m{background:var(--gray-l);color:var(--gray-d)}
+.ki-note{font-size:12px;color:var(--text3);margin-top:4px}
+
+/* ── QUIZ ── */
+.quiz-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.qitem{background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px}
+.qnum{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px}
+.qtext{font-size:14px;font-weight:600;line-height:1.65;margin-bottom:10px}
+.qtext code{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:'Courier New',monospace;font-size:12px}
+.choices{display:flex;flex-direction:column;gap:6px}
+.cbtn{padding:10px 13px;border-radius:var(--r2);border:1.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px;cursor:pointer;text-align:left;transition:all .12s;line-height:1.5}
+.cbtn:hover:not(:disabled){background:var(--bg3)}
+.cbtn.correct{background:var(--green-l);border-color:var(--green);color:var(--green-d);font-weight:600}
+.cbtn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red-d)}
+.cbtn:disabled{cursor:default}
+.qex{margin-top:10px;padding:11px 13px;border-radius:var(--r2);font-size:13px;line-height:1.7;display:none}
+.qex.show{display:block}
+.qex.ok{background:var(--green-l);color:var(--green-d)}
+.qex.fail{background:var(--red-l);color:var(--red-d)}
+.score-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.score-badge{font-size:13px;font-weight:600;padding:5px 14px;border-radius:var(--r3);background:var(--bg3);color:var(--text2);border:1.5px solid var(--border2)}
+.reset-btn{padding:5px 14px;border-radius:var(--r3);border:1.5px solid var(--border2);background:var(--bg);color:var(--text3);font-size:13px;cursor:pointer}
+.reset-btn:hover{background:var(--bg2)}
+
+/* ── BOTTOM NAV ── */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--border);display:flex;z-index:100;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.bbot{flex:1;padding:9px 3px 7px;border:none;background:transparent;color:var(--text3);font-size:10px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .15s}
+.bbot .bi{font-size:17px;line-height:1}
+.bbot.active{color:var(--teal)}
+.bbot:hover{color:var(--text)}
+
+/* ── CONNECTOR ── */
+.conn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.conn-item{background:var(--bg2);border-radius:var(--r2);padding:10px 12px;border-left:3px solid}
+.conn-item .ci-word{font-size:13px;font-weight:700;font-family:'Courier New',monospace;margin-bottom:3px}
+.conn-item .ci-mean{font-size:12px;color:var(--text2)}
+.ci-contrast{border-color:var(--red)}
+.ci-add{border-color:var(--blue)}
+.ci-result{border-color:var(--green)}
+.ci-example{border-color:var(--amber)}
+.ci-restate{border-color:var(--purple)}
+.ci-concede{border-color:var(--coral)}
+
+@media(max-width:540px){
+  .pass-hdr{flex-direction:column}
+  .conn-grid{grid-template-columns:1fr}
+  .flow-row{flex-direction:column}
+  .flow-arrow-h{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="hdr-top">
+    <div class="hdr-title">
+      <h1>🔬 기출 지문 구조 파악</h1>
+      <p>1~4주차 · S·V·O·C·M 문장 성분 분석 + 논리 흐름도 + 연결어 마스터</p>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bar"><div class="prog-fill" id="total-prog" style="width:0%"></div></div>
+      <span class="prog-label" id="total-label">0 / 5 완료</span>
+    </div>
+  </div>
+  <div class="pass-nav">
+    <button class="pnav active" onclick="show(0)"><span class="pn">P1</span>No Plastic July</button>
+    <button class="pnav" onclick="show(1)"><span class="pn">P2</span>청년 농업인</button>
+    <button class="pnav" onclick="show(2)"><span class="pn">P3</span>적극적 경청</button>
+    <button class="pnav" onclick="show(3)"><span class="pn">P4</span>연휴 과소비</button>
+    <button class="pnav" onclick="show(4)"><span class="pn">P5</span>손실 회피</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════ COLOR LEGEND ══════════ -->
+<div style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:12px 16px;margin-bottom:14px">
+  <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">문장 성분 범례</div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div><span style="color:var(--blue-d)">S 주어</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div><span style="color:var(--green-d)">V 동사</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div><span style="color:var(--amber-d)">O 목적어</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div><span style="color:var(--purple-d)">C 보어</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--gray)"></div><span style="color:var(--gray-d)">M 수식어</span></div>
+    <div style="width:1px;height:18px;background:var(--border);margin:0 4px"></div>
+    <div class="legend-item"><span class="tag-form f1">1형식</span></div>
+    <div class="legend-item"><span class="tag-form f2">2형식</span></div>
+    <div class="legend-item"><span class="tag-form f3">3형식</span></div>
+    <div class="legend-item"><span class="tag-form f4">4형식</span></div>
+    <div class="legend-item"><span class="tag-form f5">5형식</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  P1: No Plastic July
+══════════════════════════════════════════════ -->
+<div class="pass-view active" id="pv-0">
+  <div class="pass-hdr" style="background:var(--teal-l);border:1.5px solid var(--teal)">
+    <div class="pass-icon" style="background:var(--teal);color:#fff">♻️</div>
+    <div class="pass-hdr-txt">
+      <h2 style="color:var(--teal-d)">P1 — No Plastic July 캠페인</h2>
+      <p style="color:var(--teal-d)">환경·캠페인 지문 | 국가 9급 기출 변형</p>
+      <span class="chip" style="background:var(--teal-l);color:var(--teal-d)">환경·시사</span>
+      <span class="chip" style="background:var(--teal);color:#fff">3형식 중심</span>
+    </div>
+  </div>
+
+  <div class="orig-card">
+    <div class="card-title">📄 원문 지문</div>
+    <div class="orig-text">
+      Each year in July, people all over the world <strong>aim</strong> to exclude common plastic waste items from their daily life, opting instead for reusable containers or those made from biodegradable materials. The vision <strong>started</strong> in Western Australia in 2011 and has since <strong>spread</strong> across the world to help promote the goal of stopping the earth from becoming further saturated with plastic. Lots of items <strong>are designed</strong> to be used once and disposed of. They <strong>fill up</strong> bins in homes, schools, at work and on streets across the world. If you <strong>choose</strong> to go plastic free, we want to <strong>hear</strong> about your experience.
+    </div>
+  </div>
+
+  <div class="analysis-card">
+    <div class="card-title">🔬 문장 성분 분석 (S·V·O·C·M)</div>
+    <table class="sent-table">
+      <tr>
+        <th class="th-form" width="60">형식</th>
+        <th class="th-sent">문장 (핵심 구조)</th>
+        <th class="th-s" width="120">S 주어</th>
+        <th class="th-v" width="130">V 동사</th>
+        <th class="th-o" width="150">O/C 목·보어</th>
+        <th class="th-m" width="120">M 수식어</th>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>people aim to exclude plastic waste <span class="tag-m">[each year in July, all over the world]</span></td>
+        <td><span class="tag-s">people</span></td>
+        <td><span class="tag-v">aim</span></td>
+        <td><span class="tag-o">to exclude plastic waste (O)</span></td>
+        <td><span class="tag-m">each year in July</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f1">1형식</span></td>
+        <td>The vision started <span class="tag-m">[in Western Australia in 2011]</span></td>
+        <td><span class="tag-s">The vision</span></td>
+        <td><span class="tag-v">started</span></td>
+        <td>—</td>
+        <td><span class="tag-m">in Western Australia in 2011</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f1">1형식</span></td>
+        <td>it has spread <span class="tag-m">[across the world]</span></td>
+        <td><span class="tag-s">it (The vision)</span></td>
+        <td><span class="tag-v">has spread</span></td>
+        <td>—</td>
+        <td><span class="tag-m">across the world</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식 수동</span></td>
+        <td>Lots of items are designed to be used once</td>
+        <td><span class="tag-s">Lots of items</span></td>
+        <td><span class="tag-v">are designed</span></td>
+        <td><span class="tag-o">to be used once (수동)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>They fill up bins <span class="tag-m">[in homes, schools...]</span></td>
+        <td><span class="tag-s">They</span></td>
+        <td><span class="tag-v">fill up</span></td>
+        <td><span class="tag-o">bins (O)</span></td>
+        <td><span class="tag-m">in homes, schools...</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>we want to hear about your experience</td>
+        <td><span class="tag-s">we</span></td>
+        <td><span class="tag-v">want</span></td>
+        <td><span class="tag-o">to hear about your experience (O)</span></td>
+        <td>—</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="flow-card">
+    <div class="card-title">🗺️ 논리 흐름도</div>
+    <div class="flow-wrap">
+      <div class="flow-row">
+        <div class="flow-node fn-intro">
+          <div class="fn-role">도입 (화제)</div>
+          <div class="fn-text">매년 7월, 플라스틱 줄이기 캠페인</div>
+          <div class="fn-conn">→ 배경 제시</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-dev">
+          <div class="fn-role">전개 (배경)</div>
+          <div class="fn-text">2011 서호주 시작 → 전 세계 확산</div>
+          <div class="fn-conn">→ 문제 제기</div>
+        </div>
+      </div>
+      <div class="flow-arrow-v">↓</div>
+      <div class="flow-row">
+        <div class="flow-node fn-prob">
+          <div class="fn-role">문제 (근거)</div>
+          <div class="fn-text">일회용 아이템이 쓰레기통을 채움</div>
+          <div class="fn-conn">→ 행동 촉구</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-conc">
+          <div class="fn-role">결론 (행동 촉구)</div>
+          <div class="fn-text">플라스틱 없이 살기 도전 → 경험 공유</div>
+          <div class="fn-conn">캠페인 참여 유도</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-card">
+    <div class="card-title">⭐ 핵심 구문 분석</div>
+    <div class="key-item" style="border-color:var(--blue)">
+      <div class="ki-label">주목 구문 1 — aim to + 동사원형</div>
+      <div class="ki-sent">"people all over the world aim to exclude common plastic waste items"</div>
+      <div class="ki-analysis">
+        <span class="ki-tag ki-s">S: people</span>
+        <span class="ki-tag ki-v">V: aim</span>
+        <span class="ki-tag ki-o">O: to exclude (to부정사 목적어)</span>
+      </div>
+      <div class="ki-note">💡 aim / want / hope / decide + to부정사 (미래 지향 동사) → 3형식</div>
+    </div>
+    <div class="key-item" style="border-color:var(--green)">
+      <div class="ki-label">주목 구문 2 — 분사구문 (opting instead for...)</div>
+      <div class="ki-sent">"..., opting instead for reusable containers or those made from biodegradable materials"</div>
+      <div class="ki-analysis">
+        <span class="ki-tag ki-m">M: 분사구문 (= and they opt for)</span>
+        <span class="ki-tag ki-m">made from: 수동분사 수식 (those가 대상)</span>
+      </div>
+      <div class="ki-note">💡 those = containers를 대신하는 대명사. made from biodegradable materials = p.p. 후치 수식</div>
+    </div>
+    <div class="key-item" style="border-color:var(--amber)">
+      <div class="ki-label">주목 구문 3 — stop A from -ing</div>
+      <div class="ki-sent">"the goal of stopping the earth from becoming further saturated with plastic"</div>
+      <div class="ki-analysis">
+        <span class="ki-tag ki-o">stop A from -ing: A가 ~하는 것을 막다</span>
+        <span class="ki-tag ki-m">further: 부사 수식어</span>
+      </div>
+      <div class="ki-note">💡 prevent / stop / keep / prohibit + A + from + -ing 패턴 암기 필수</div>
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="card-title">✏️ 구조 파악 퀴즈</div>
+    <div class="score-row"><span class="score-badge" id="sc-0">0 / 3 정답</span><button class="reset-btn" onclick="resetP(0)">초기화</button></div>
+    <div id="qs-0"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  P2: 청년 농업인
+══════════════════════════════════════════════ -->
+<div class="pass-view" id="pv-1">
+  <div class="pass-hdr" style="background:var(--green-l);border:1.5px solid var(--green)">
+    <div class="pass-icon" style="background:var(--green);color:#fff">🌾</div>
+    <div class="pass-hdr-txt">
+      <h2 style="color:var(--green-d)">P2 — 개발도상국 청년 농업인</h2>
+      <p style="color:var(--green-d)">사회·시사 지문 | 국가 9급 기출 변형</p>
+      <span class="chip" style="background:var(--green-l);color:var(--green-d)">사회·농업</span>
+      <span class="chip" style="background:var(--green);color:#fff">as well as / 병렬</span>
+    </div>
+  </div>
+
+  <div class="orig-card">
+    <div class="card-title">📄 원문 지문</div>
+    <div class="orig-text">
+      Young people <strong>are</strong> fast learners who are energetic, active, and have a 'can-do' mentality. Given the support and right opportunities, they <strong>can take</strong> the lead in their own development as well as the development of their communities. In many developing countries, agriculture <strong>is</strong> still the largest employer and young farmers <strong>play</strong> an important role in ensuring food security for future generations. However, young farmers <strong>face</strong> many challenges; for example, it <strong>is</strong> very difficult to own land or get a loan if you do not have collateral. Working in agriculture <strong>requires</strong> substantial and long-term investments, and it <strong>is</strong> also quite risky because it relies heavily on climate conditions.
+    </div>
+  </div>
+
+  <div class="analysis-card">
+    <div class="card-title">🔬 문장 성분 분석</div>
+    <table class="sent-table">
+      <tr>
+        <th class="th-form" width="60">형식</th>
+        <th class="th-sent">문장 (핵심 구조)</th>
+        <th class="th-s" width="130">S 주어</th>
+        <th class="th-v" width="120">V 동사</th>
+        <th class="th-o" width="150">O/C 목·보어</th>
+        <th class="th-m" width="100">M 수식어</th>
+      </tr>
+      <tr>
+        <td><span class="tag-form f2">2형식</span></td>
+        <td>Young people are fast learners</td>
+        <td><span class="tag-s">Young people</span></td>
+        <td><span class="tag-v">are</span></td>
+        <td><span class="tag-c">fast learners (C)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>they can take the lead <span class="tag-m">[in their own development]</span></td>
+        <td><span class="tag-s">they</span></td>
+        <td><span class="tag-v">can take</span></td>
+        <td><span class="tag-o">the lead (O)</span></td>
+        <td><span class="tag-m">in their own development</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f2">2형식</span></td>
+        <td>agriculture is still the largest employer</td>
+        <td><span class="tag-s">agriculture</span></td>
+        <td><span class="tag-v">is</span></td>
+        <td><span class="tag-c">the largest employer (C)</span></td>
+        <td><span class="tag-m">still</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>young farmers play an important role</td>
+        <td><span class="tag-s">young farmers</span></td>
+        <td><span class="tag-v">play</span></td>
+        <td><span class="tag-o">an important role (O)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>young farmers face many challenges</td>
+        <td><span class="tag-s">young farmers</span></td>
+        <td><span class="tag-v">face</span></td>
+        <td><span class="tag-o">many challenges (O)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>Working in agriculture requires investments</td>
+        <td><span class="tag-s">Working in agriculture (동명사구)</span></td>
+        <td><span class="tag-v">requires</span></td>
+        <td><span class="tag-o">substantial investments (O)</span></td>
+        <td>—</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="flow-card">
+    <div class="card-title">🗺️ 논리 흐름도</div>
+    <div class="flow-wrap">
+      <div class="flow-row">
+        <div class="flow-node fn-intro">
+          <div class="fn-role">도입 (잠재력)</div>
+          <div class="fn-text">청년 = 빠른 학습자, can-do 정신</div>
+          <div class="fn-conn">긍정적 전제</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-dev">
+          <div class="fn-role">전개 (역할)</div>
+          <div class="fn-text">개도국 농업 최대 고용 + 식량 안보 핵심</div>
+          <div class="fn-conn">However ↓ 역접</div>
+        </div>
+      </div>
+      <div class="flow-arrow-v">↓</div>
+      <div class="flow-row">
+        <div class="flow-node fn-turn">
+          <div class="fn-role">전환 (문제)</div>
+          <div class="fn-text">However — 토지 소유·대출 어려움</div>
+          <div class="fn-conn">구체적 어려움 열거</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-prob">
+          <div class="fn-role">결론 (도전)</div>
+          <div class="fn-text">농업 = 대규모 투자 필요 + 기후 의존 리스크</div>
+          <div class="fn-conn">지원 필요성 암시</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-card">
+    <div class="card-title">⭐ 핵심 구문 분석</div>
+    <div class="key-item" style="border-color:var(--green)">
+      <div class="ki-label">주목 구문 — A as well as B (수일치 핵심!)</div>
+      <div class="ki-sent">"they can take the lead in their own development as well as the development of their communities"</div>
+      <div class="ki-analysis">
+        <span class="ki-tag ki-s">S: they</span>
+        <span class="ki-tag ki-v">V: can take</span>
+        <span class="ki-tag ki-o">O: the lead</span>
+        <span class="ki-tag ki-m">M: in A as well as B</span>
+      </div>
+      <div class="ki-note">💡 'A as well as B' → 동사는 A(they) 기준 단수/복수 결정. 전치사구는 수식어(M).</div>
+    </div>
+    <div class="key-item" style="border-color:var(--amber)">
+      <div class="ki-label">주목 구문 — 동명사 주어 (3형식)</div>
+      <div class="ki-sent">"Working in agriculture requires substantial and long-term investments"</div>
+      <div class="ki-analysis">
+        <span class="ki-tag ki-s">S: Working in agriculture (동명사구, 단수취급)</span>
+        <span class="ki-tag ki-v">V: requires (단수!)</span>
+        <span class="ki-tag ki-o">O: substantial investments</span>
+      </div>
+      <div class="ki-note">💡 동명사구 주어는 항상 단수 취급 → 단수 동사 requires. 복수 requires X.</div>
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="card-title">✏️ 구조 파악 퀴즈</div>
+    <div class="score-row"><span class="score-badge" id="sc-1">0 / 3 정답</span><button class="reset-btn" onclick="resetP(1)">초기화</button></div>
+    <div id="qs-1"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  P3: 적극적 경청
+══════════════════════════════════════════════ -->
+<div class="pass-view" id="pv-2">
+  <div class="pass-hdr" style="background:var(--blue-l);border:1.5px solid var(--blue)">
+    <div class="pass-icon" style="background:var(--blue);color:#fff">👂</div>
+    <div class="pass-hdr-txt">
+      <h2 style="color:var(--blue-d)">P3 — 적극적 경청</h2>
+      <p style="color:var(--blue-d)">심리·인문 지문 | 국가 9급 기출 변형</p>
+      <span class="chip" style="background:var(--blue-l);color:var(--blue-d)">심리·인문</span>
+      <span class="chip" style="background:var(--blue);color:#fff">5형식 / unless</span>
+    </div>
+  </div>
+
+  <div class="orig-card">
+    <div class="card-title">📄 원문 지문</div>
+    <div class="orig-text">
+      Active listening <strong>is</strong> an art, a skill and a discipline that takes a high degree of self-control. To develop good listening skills, you <strong>need</strong> to understand what is involved in effective communication. This <strong>involves</strong> ignoring your own needs and focusing on the person speaking — a task made more difficult by the way the human brain works. When someone <strong>talks</strong> to you, your brain immediately <strong>begins</strong> processing the words, body language, tone, and inflection. Instead of hearing one noise, you <strong>hear</strong> two. Unless you <strong>train</strong> yourself to remain vigilant, the brain usually <strong>ends up</strong> paying attention to the noise in your own head. Hearing <strong>becomes</strong> listening only when you pay attention to what the person is saying.
+    </div>
+  </div>
+
+  <div class="analysis-card">
+    <div class="card-title">🔬 문장 성분 분석</div>
+    <table class="sent-table">
+      <tr>
+        <th class="th-form" width="60">형식</th>
+        <th class="th-sent">문장 (핵심 구조)</th>
+        <th class="th-s" width="120">S 주어</th>
+        <th class="th-v" width="130">V 동사</th>
+        <th class="th-o" width="150">O/C 목·보어</th>
+        <th class="th-m" width="110">M 수식어</th>
+      </tr>
+      <tr>
+        <td><span class="tag-form f2">2형식</span></td>
+        <td>Active listening is an art, a skill and a discipline</td>
+        <td><span class="tag-s">Active listening</span></td>
+        <td><span class="tag-v">is</span></td>
+        <td><span class="tag-c">an art, a skill, a discipline (C)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>This involves ignoring your own needs and focusing</td>
+        <td><span class="tag-s">This</span></td>
+        <td><span class="tag-v">involves</span></td>
+        <td><span class="tag-o">ignoring... and focusing... (O, 동명사)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>your brain begins processing the words</td>
+        <td><span class="tag-s">your brain</span></td>
+        <td><span class="tag-v">begins</span></td>
+        <td><span class="tag-o">processing the words (O, 동명사)</span></td>
+        <td><span class="tag-m">immediately</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f5">5형식</span></td>
+        <td>you train yourself to remain vigilant</td>
+        <td><span class="tag-s">you</span></td>
+        <td><span class="tag-v">train</span></td>
+        <td><span class="tag-o">yourself (O)</span></td>
+        <td><span class="tag-c">to remain vigilant (OC)</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f1">1형식</span></td>
+        <td>the brain ends up paying attention <span class="tag-m">[to the noise in your head]</span></td>
+        <td><span class="tag-s">the brain</span></td>
+        <td><span class="tag-v">ends up paying</span></td>
+        <td>—</td>
+        <td><span class="tag-m">to the noise in your head</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f2">2형식</span></td>
+        <td>Hearing becomes listening only when...</td>
+        <td><span class="tag-s">Hearing</span></td>
+        <td><span class="tag-v">becomes</span></td>
+        <td><span class="tag-c">listening (C)</span></td>
+        <td><span class="tag-m">only when...</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="flow-card">
+    <div class="card-title">🗺️ 논리 흐름도</div>
+    <div class="flow-wrap">
+      <div class="flow-row">
+        <div class="flow-node fn-intro">
+          <div class="fn-role">정의 (주제)</div>
+          <div class="fn-text">경청 = 자기통제력 필요한 기술</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-dev">
+          <div class="fn-role">원리 (뇌 구조)</div>
+          <div class="fn-text">뇌는 2가지 소리를 동시에 처리</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-prob">
+          <div class="fn-role">문제 (unless)</div>
+          <div class="fn-text">훈련 없으면 내면 소리에 집중</div>
+        </div>
+      </div>
+      <div class="flow-arrow-v">↓</div>
+      <div class="flow-node fn-conc" style="max-width:400px;margin:0 auto">
+        <div class="fn-role">결론</div>
+        <div class="fn-text">Hearing → Listening: 주의 집중이 핵심</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-card">
+    <div class="card-title">⭐ 핵심 구문 분석</div>
+    <div class="key-item" style="border-color:var(--purple)">
+      <div class="ki-label">주목 구문 — 5형식 (train + O + to V)</div>
+      <div class="ki-sent">"Unless you train yourself to remain vigilant, the brain ends up..."</div>
+      <div class="ki-analysis">
+        <span class="ki-tag ki-s">S: you</span>
+        <span class="ki-tag ki-v">V: train</span>
+        <span class="ki-tag ki-o">O: yourself</span>
+        <span class="ki-tag ki-c">OC: to remain vigilant</span>
+      </div>
+      <div class="ki-note">💡 train/expect/allow/enable + O + to V → 5형식. OC 자리에 to부정사</div>
+    </div>
+    <div class="key-item" style="border-color:var(--blue)">
+      <div class="ki-label">주목 구문 — unless (= if ... not)</div>
+      <div class="ki-sent">"Unless you train yourself, the brain usually ends up paying attention to the noise in your own head."</div>
+      <div class="ki-analysis">
+        <span class="ki-tag ki-m">Unless = if ... not (조건 부사절)</span>
+        <span class="ki-tag ki-v">end up + -ing: 결국 ~하게 되다</span>
+      </div>
+      <div class="ki-note">💡 unless 절 안에서도 미래는 현재시제로 표현 (조건 부사절 규칙)</div>
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="card-title">✏️ 구조 파악 퀴즈</div>
+    <div class="score-row"><span class="score-badge" id="sc-2">0 / 3 정답</span><button class="reset-btn" onclick="resetP(2)">초기화</button></div>
+    <div id="qs-2"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  P4: 연휴 과소비
+══════════════════════════════════════════════ -->
+<div class="pass-view" id="pv-3">
+  <div class="pass-hdr" style="background:var(--amber-l);border:1.5px solid var(--amber)">
+    <div class="pass-icon" style="background:var(--amber);color:#fff">🛍️</div>
+    <div class="pass-hdr-txt">
+      <h2 style="color:var(--amber-d)">P4 — 연휴 과소비</h2>
+      <p style="color:var(--amber-d)">심리·경제 지문 | 국가 9급 기출 변형</p>
+      <span class="chip" style="background:var(--amber-l);color:var(--amber-d)">심리·경제</span>
+      <span class="chip" style="background:var(--amber);color:#fff">can / 인과 구조</span>
+    </div>
+  </div>
+
+  <div class="orig-card">
+    <div class="card-title">📄 원문 지문</div>
+    <div class="orig-text">
+      The holiday season <strong>is</strong> a time to give thanks and spend time with family, but it <strong>can also be</strong> a time when you overspend on purchases. People <strong>have</strong> an innate impulse to overspend — experts say they are 'wired' to be consumers. The short-term gratification of giving gifts <strong>can eclipse</strong> the long-term focus needed to be good with money. We <strong>can overspend</strong> because our long-term goals are much more abstract, and it actually <strong>requires</strong> extra cognitive processing to delay instant gratification. Additionally, consumers <strong>may feel</strong> the social pressure to spend more because they do not want to appear cheap.
+    </div>
+  </div>
+
+  <div class="analysis-card">
+    <div class="card-title">🔬 문장 성분 분석</div>
+    <table class="sent-table">
+      <tr>
+        <th class="th-form" width="60">형식</th>
+        <th class="th-sent">문장 (핵심 구조)</th>
+        <th class="th-s" width="130">S 주어</th>
+        <th class="th-v" width="130">V 동사</th>
+        <th class="th-o" width="150">O/C 목·보어</th>
+        <th class="th-m" width="100">M 수식어</th>
+      </tr>
+      <tr>
+        <td><span class="tag-form f2">2형식</span></td>
+        <td>The holiday season is a time to give thanks</td>
+        <td><span class="tag-s">The holiday season</span></td>
+        <td><span class="tag-v">is</span></td>
+        <td><span class="tag-c">a time... (C)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>People have an innate impulse to overspend</td>
+        <td><span class="tag-s">People</span></td>
+        <td><span class="tag-v">have</span></td>
+        <td><span class="tag-o">an innate impulse (O)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>The short-term gratification can eclipse the long-term focus</td>
+        <td><span class="tag-s">The short-term gratification</span></td>
+        <td><span class="tag-v">can eclipse</span></td>
+        <td><span class="tag-o">the long-term focus (O)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f1">1형식</span></td>
+        <td>We can overspend <span class="tag-m">[because our goals are abstract]</span></td>
+        <td><span class="tag-s">We</span></td>
+        <td><span class="tag-v">can overspend</span></td>
+        <td>—</td>
+        <td><span class="tag-m">because절 (이유 부사절)</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>it requires extra cognitive processing to delay</td>
+        <td><span class="tag-s">it (가주어)</span></td>
+        <td><span class="tag-v">requires</span></td>
+        <td><span class="tag-o">extra cognitive processing (O)</span></td>
+        <td><span class="tag-m">to delay... (진주어)</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>consumers may feel the social pressure to spend more</td>
+        <td><span class="tag-s">consumers</span></td>
+        <td><span class="tag-v">may feel</span></td>
+        <td><span class="tag-o">the social pressure (O)</span></td>
+        <td>—</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="flow-card">
+    <div class="card-title">🗺️ 논리 흐름도 (원인 → 결과 구조)</div>
+    <div class="flow-wrap">
+      <div class="flow-row">
+        <div class="flow-node fn-intro">
+          <div class="fn-role">화제 도입</div>
+          <div class="fn-text">연휴 = 과소비 시기</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-prob">
+          <div class="fn-role">원인 1 (심리)</div>
+          <div class="fn-text">단기 만족 &gt; 장기 재정 목표</div>
+        </div>
+      </div>
+      <div class="flow-arrow-v">↓</div>
+      <div class="flow-row">
+        <div class="flow-node fn-dev">
+          <div class="fn-role">원인 2 (인지)</div>
+          <div class="fn-text">장기 목표 추상적 → 즉각 만족 지연 어려움</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-add">
+          <div class="fn-role">원인 3 (사회적)</div>
+          <div class="fn-text">Additionally — 사회적 압력 + 기업 마케팅</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-card">
+    <div class="card-title">⭐ 핵심 구문 분석</div>
+    <div class="key-item" style="border-color:var(--amber)">
+      <div class="ki-label">주목 구문 — 가주어 it / 진주어 to부정사</div>
+      <div class="ki-sent">"it actually requires extra cognitive processing to delay instant gratification"</div>
+      <div class="ki-analysis">
+        <span class="ki-tag ki-s">S: it (가주어)</span>
+        <span class="ki-tag ki-v">V: requires</span>
+        <span class="ki-tag ki-o">O: extra cognitive processing</span>
+        <span class="ki-tag ki-m">진주어: to delay instant gratification</span>
+      </div>
+      <div class="ki-note">💡 it(가주어) + V + O + to부정사(진주어). 이때 it = to delay instant gratification</div>
+    </div>
+    <div class="key-item" style="border-color:var(--blue)">
+      <div class="ki-label">주목 구문 — eclipse (타동사, 3형식)</div>
+      <div class="ki-sent">"The short-term gratification can eclipse the long-term focus needed to manage money."</div>
+      <div class="ki-analysis">
+        <span class="ki-tag ki-s">S: The short-term gratification</span>
+        <span class="ki-tag ki-v">V: can eclipse</span>
+        <span class="ki-tag ki-o">O: the long-term focus</span>
+        <span class="ki-tag ki-m">needed...: 과거분사 후치 수식</span>
+      </div>
+      <div class="ki-note">💡 eclipse = '가리다, 능가하다' (완전 타동사). needed to manage money = the long-term focus를 수식하는 분사구</div>
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="card-title">✏️ 구조 파악 퀴즈</div>
+    <div class="score-row"><span class="score-badge" id="sc-3">0 / 3 정답</span><button class="reset-btn" onclick="resetP(3)">초기화</button></div>
+    <div id="qs-3"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  P5: 손실 회피 + 연결어 마스터
+══════════════════════════════════════════════ -->
+<div class="pass-view" id="pv-4">
+  <div class="pass-hdr" style="background:var(--purple-l);border:1.5px solid var(--purple)">
+    <div class="pass-icon" style="background:var(--purple);color:#fff">📊</div>
+    <div class="pass-hdr-txt">
+      <h2 style="color:var(--purple-d)">P5 — 손실 회피 + 논리 연결어 마스터</h2>
+      <p style="color:var(--purple-d)">행동경제학 지문 | 비교구문 + 논리 연결어 종합 정리</p>
+      <span class="chip" style="background:var(--purple-l);color:var(--purple-d)">행동경제</span>
+      <span class="chip" style="background:var(--purple);color:#fff">비교 / 연결어</span>
+    </div>
+  </div>
+
+  <div class="orig-card">
+    <div class="card-title">📄 원문 지문</div>
+    <div class="orig-text">
+      Behavioral economists <strong>have documented</strong> a phenomenon known as 'loss aversion': people <strong>experience</strong> the pain of a loss roughly twice as intensely as the pleasure derived from an equivalent gain. This asymmetry <strong>shapes</strong> decisions across virtually every domain of life. A person holding a losing stock <strong>is</strong> far more likely to hold on irrationally — hoping to 'break even' — than to sell and reinvest elsewhere, because acknowledging the loss <strong>feels</strong> psychologically devastating. Similarly, patients presented with a '10% mortality rate' <strong>respond</strong> with far greater reluctance than those told the same treatment <strong>has</strong> a '90% survival rate,' even though both statements <strong>convey</strong> identical information. Understanding this cognitive bias <strong>does not</strong> automatically <strong>free</strong> people from its grip, but awareness <strong>is</strong> widely considered the first essential step toward making more rational decisions.
+    </div>
+  </div>
+
+  <div class="analysis-card">
+    <div class="card-title">🔬 문장 성분 분석 (비교구문 집중)</div>
+    <table class="sent-table">
+      <tr>
+        <th class="th-form" width="60">형식</th>
+        <th class="th-sent">문장 (핵심 구조)</th>
+        <th class="th-s" width="120">S 주어</th>
+        <th class="th-v" width="120">V 동사</th>
+        <th class="th-o" width="160">O/C 목·보어</th>
+        <th class="th-m" width="110">M·비교</th>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>people experience the pain of a loss <em>twice as intensely as</em> the pleasure</td>
+        <td><span class="tag-s">people</span></td>
+        <td><span class="tag-v">experience</span></td>
+        <td><span class="tag-o">the pain of a loss (O)</span></td>
+        <td><span class="tag-m">twice as ~ as (배수 비교)</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>This asymmetry shapes decisions <span class="tag-m">[across every domain]</span></td>
+        <td><span class="tag-s">This asymmetry</span></td>
+        <td><span class="tag-v">shapes</span></td>
+        <td><span class="tag-o">decisions (O)</span></td>
+        <td><span class="tag-m">across every domain</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f2">2형식</span></td>
+        <td>acknowledging the loss feels psychologically devastating</td>
+        <td><span class="tag-s">acknowledging the loss</span></td>
+        <td><span class="tag-v">feels</span></td>
+        <td><span class="tag-c">devastating (C, 형용사)</span></td>
+        <td><span class="tag-m">psychologically</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f3">3형식</span></td>
+        <td>both statements convey identical information</td>
+        <td><span class="tag-s">both statements</span></td>
+        <td><span class="tag-v">convey</span></td>
+        <td><span class="tag-o">identical information (O)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f5">5형식</span></td>
+        <td>Understanding this bias does not free people from its grip</td>
+        <td><span class="tag-s">Understanding this bias</span></td>
+        <td><span class="tag-v">does not free</span></td>
+        <td><span class="tag-o">people (O)</span></td>
+        <td><span class="tag-c">from its grip (OC)</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag-form f2">2형식 수동</span></td>
+        <td>awareness is widely considered the first essential step</td>
+        <td><span class="tag-s">awareness</span></td>
+        <td><span class="tag-v">is considered</span></td>
+        <td><span class="tag-c">the first essential step (C)</span></td>
+        <td><span class="tag-m">widely</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="flow-card">
+    <div class="card-title">🗺️ 논리 흐름도</div>
+    <div class="flow-wrap">
+      <div class="flow-row">
+        <div class="flow-node fn-intro">
+          <div class="fn-role">정의</div>
+          <div class="fn-text">손실 회피: 손실 고통 = 이익 기쁨 × 2</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-dev">
+          <div class="fn-role">예시 1</div>
+          <div class="fn-text">주식 손절 못하고 보유 (금융)</div>
+        </div>
+      </div>
+      <div class="flow-arrow-v">↓</div>
+      <div class="flow-row">
+        <div class="flow-node fn-ex">
+          <div class="fn-role">예시 2 (Similarly)</div>
+          <div class="fn-text">사망률 10% vs 생존율 90% — 동일 정보, 다른 반응 (의료)</div>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-node fn-conc">
+          <div class="fn-role">결론</div>
+          <div class="fn-text">인식(awareness)이 합리적 결정의 첫걸음</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 연결어 마스터 -->
+  <div class="flow-card">
+    <div class="card-title">🔗 논리 연결어 종합 마스터 (공무원 영어 핵심)</div>
+    <div class="conn-grid">
+      <div class="conn-item ci-contrast">
+        <div class="ci-word" style="color:var(--red-d)">역접·대조</div>
+        <div class="ci-mean">However / But / Yet / Nevertheless / On the other hand / In contrast / Although / Even though / Despite</div>
+      </div>
+      <div class="conn-item ci-add">
+        <div class="ci-word" style="color:var(--blue-d)">추가·열거</div>
+        <div class="ci-mean">In addition / Moreover / Furthermore / Besides / Also / Additionally / Not only A but also B</div>
+      </div>
+      <div class="conn-item ci-result">
+        <div class="ci-word" style="color:var(--green-d)">결과·결론</div>
+        <div class="ci-mean">Therefore / Thus / Hence / As a result / Consequently / Accordingly / In conclusion / In sum</div>
+      </div>
+      <div class="conn-item ci-example">
+        <div class="ci-word" style="color:var(--amber-d)">예시·설명</div>
+        <div class="ci-mean">For example / For instance / Specifically / In particular / That is / Namely / Such as</div>
+      </div>
+      <div class="conn-item ci-restate">
+        <div class="ci-word" style="color:var(--purple-d)">환언·요약</div>
+        <div class="ci-mean">In other words / That is to say / To put it differently / In short / To summarize / Briefly</div>
+      </div>
+      <div class="conn-item ci-concede">
+        <div class="ci-word" style="color:var(--coral-d)">양보·인정</div>
+        <div class="ci-mean">Although / Even though / Granted / Admittedly / It is true that... but / While / Whereas</div>
+      </div>
+    </div>
+    <div style="background:var(--amber-l);border:1.5px solid var(--amber);border-radius:var(--r2);padding:12px 14px;margin-top:10px;font-size:13px;color:var(--amber-d);line-height:1.7">
+      <strong>🧠 실전 활용:</strong> 연결어를 먼저 체크하면 빈칸·순서·삽입 문제의 답 방향이 결정됩니다.<br>
+      <strong>역접(However)</strong> → 앞 내용과 반대 / <strong>결과(Therefore)</strong> → 앞 내용의 귀결 / <strong>Similarly</strong> → 같은 방향의 예시 추가
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="card-title">✏️ 구조 파악 퀴즈</div>
+    <div class="score-row"><span class="score-badge" id="sc-4">0 / 3 정답</span><button class="reset-btn" onclick="resetP(4)">초기화</button></div>
+    <div id="qs-4"></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-bar">
+  <button class="bbot active" id="bb-0" onclick="show(0)"><span class="bi">♻️</span>Plastic</button>
+  <button class="bbot" id="bb-1" onclick="show(1)"><span class="bi">🌾</span>농업인</button>
+  <button class="bbot" id="bb-2" onclick="show(2)"><span class="bi">👂</span>경청</button>
+  <button class="bbot" id="bb-3" onclick="show(3)"><span class="bi">🛍️</span>과소비</button>
+  <button class="bbot" id="bb-4" onclick="show(4)"><span class="bi">📊</span>손실회피</button>
+</div>
+
+<script>
+// ════════════════════════════════
+// QUESTION DATA
+// ════════════════════════════════
+const QDB = [
+  // P1 (passIdx 0)
+  {p:0, q:"다음 문장에서 S(주어)를 고르시오.<br><code>Each year in July, people all over the world aim to exclude plastic waste from their daily life.</code>",
+   c:["① each year in July","② people all over the world","③ aim to exclude","④ plastic waste"],
+   a:1, ex:"<strong>주어 찾기:</strong> 동사 'aim'의 주체 → <em>people all over the world</em>. 'each year in July'는 시간 부사구(M), 'all over the world'는 people을 수식하는 수식어."},
+  {p:0, q:"'those made from biodegradable materials'에서 'made'의 문법적 기능은?",
+   c:["① 동사 (과거시제)","② 과거분사 (명사 수식)","③ 현재분사 (능동)","④ 형용사 보어"],
+   a:1, ex:"<strong>분사 수식:</strong> those(containers)는 make의 <em>대상</em>(재료로 만들어짐) → 수동 관계 → 과거분사 made. = those which are made from biodegradable materials."},
+  {p:0, q:"'stop the earth from becoming further saturated'에서 빈칸에 들어갈 전치사는?<br><code>stop A ___ -ing</code>",
+   c:["① to","② of","③ from","④ in"],
+   a:2, ex:"<strong>stop A from -ing:</strong> 'A가 ~하는 것을 막다'. prevent / keep / prohibit + A + from + -ing 모두 같은 패턴. from이 반드시 필요한 전치사."},
+
+  // P2 (passIdx 1)
+  {p:1, q:"'A as well as B' 구문에서 동사의 수일치 기준은?<br><code>The teacher, as well as her students, ___ ready.</code>",
+   c:["① B(students)에 일치 → are","② A(teacher)에 일치 → is","③ 가장 가까운 명사에 일치","④ 항상 복수"],
+   a:1, ex:"<strong>A as well as B:</strong> 동사는 항상 A에 수일치. A = The teacher(단수) → <em>is</em>. 'as well as B'는 부가 수식어로 취급."},
+  {p:1, q:"'Working in agriculture requires investments'에서 주어의 수(단복수)는?",
+   c:["① 복수 — working + agriculture 두 개의 주어","② 단수 — 동명사구는 단수 취급","③ 복수 — and가 숨어 있음","④ 문맥에 따라 결정"],
+   a:1, ex:"<strong>동명사 주어:</strong> 'Working in agriculture'는 동명사구 → 단수 취급 → requires(단수). 동명사구 주어는 길어도 항상 단수."},
+  {p:1, q:"다음 중 'play an important role in -ing'의 올바른 예문은?",
+   c:["① Young farmers play an important role in ensure food security.",
+      "② Young farmers play an important role to ensuring food security.",
+      "③ Young farmers play an important role in ensuring food security.",
+      "④ Young farmers play important role in ensuring food security."],
+   a:2, ex:"<strong>숙어 구조:</strong> play a role in + -ing (전치사 in 뒤 동명사). ①은 ensure(원형) 오류, ②는 to ensuring 오류, ④는 관사 a 누락."},
+
+  // P3 (passIdx 2)
+  {p:2, q:"'you train yourself to remain vigilant'의 문장 형식은?",
+   c:["① 3형식 (S+V+O)","② 4형식 (S+V+IO+DO)","③ 5형식 (S+V+O+OC)","④ 2형식 (S+V+C)"],
+   a:2, ex:"<strong>5형식:</strong> train + O(yourself) + OC(to remain vigilant). OC 자리에 to부정사가 오는 5형식. 'remain vigilant' = OC 내부에서 2형식 구조."},
+  {p:2, q:"'Hearing becomes listening only when...'에서 'becomes'는 몇 형식 동사?",
+   c:["① 1형식 자동사","② 2형식 연결동사","③ 3형식 타동사","④ 5형식 동사"],
+   a:1, ex:"<strong>2형식 연결동사:</strong> become + C(listening). 주어 Hearing = 보어 listening → 주어가 보어와 동일 개념. become/seem/appear/remain/stay/turn 모두 2형식."},
+  {p:2, q:"'unless'의 의미와 구조로 옳은 것은?",
+   c:["① unless = even though (양보)","② unless = if ... not (부정 조건)","③ unless = so that (목적)","④ unless = because (이유)"],
+   a:1, ex:"<strong>unless = if ... not:</strong> 'Unless you train yourself' = 'If you do not train yourself'. 조건 부사절이므로 미래도 현재시제로 표현."},
+
+  // P4 (passIdx 3)
+  {p:3, q:"'it actually requires extra cognitive processing to delay instant gratification'에서 'it'은?",
+   c:["① 앞 문장의 overspending을 가리키는 대명사","② 날씨를 나타내는 비인칭 it","③ to delay instant gratification을 대신하는 가주어","④ this asymmetry를 받는 대명사"],
+   a:2, ex:"<strong>가주어-진주어:</strong> it(가주어) + requires + O + to delay...(진주어). 진주어는 to delay instant gratification. = To delay instant gratification requires extra cognitive processing."},
+  {p:3, q:"'The short-term gratification can eclipse the long-term focus'의 문장 형식은?",
+   c:["① 1형식 (S+V)","② 2형식 (S+V+C)","③ 3형식 (S+V+O)","④ 5형식 (S+V+O+OC)"],
+   a:2, ex:"<strong>3형식:</strong> eclipse(완전 타동사) + O(the long-term focus). eclipse = '~을 가리다, 능가하다'. 전치사 없이 바로 목적어를 취함."},
+  {p:3, q:"'Additionally'가 나타내는 논리 관계는?",
+   c:["① 역접 (앞 내용과 반대)","② 결과 (앞 내용의 결론)","③ 추가 (같은 방향 내용 덧붙임)","④ 양보 (앞 내용을 인정하되 반전)"],
+   a:2, ex:"<strong>연결어 Additionally:</strong> 앞에서 심리적 원인(추상적 장기 목표)을 말한 후 Additionally로 사회적 압력이라는 추가 원인을 덧붙임. = In addition / Moreover / Furthermore."},
+
+  // P5 (passIdx 4)
+  {p:4, q:"'twice as intensely as'가 나타내는 구조는?",
+   c:["① 동등 비교 (as ~ as)","② 배수 비교 (twice as ~ as)","③ 최상급 비교","④ 열등 비교 (less ~ than)"],
+   a:1, ex:"<strong>배수 비교:</strong> 배수사(twice/three times) + as + 형용사/부사 + as → 'X배 만큼 ~한'. twice as intensely as = 두 배 강하게. half as / three times as도 동일 구조."},
+  {p:4, q:"'awareness is widely considered the first essential step'의 문법 구조는?",
+   c:["① 수동태 2형식 (S + be p.p. + C)","② 능동태 3형식","③ 수동태 3형식 (목적어 없음)","④ 1형식 자동사 수동"],
+   a:0, ex:"<strong>수동태 2형식:</strong> consider A B (5형식) → A is considered B (수동). awareness(S) + is considered(V 수동) + the first step(C). 원래: 사람들이 awareness를 the first step으로 간주 → 5형식 수동 → 2형식 수동."},
+  {p:4, q:"'Similarly'가 등장할 때 뒤에 이어질 내용의 방향은?",
+   c:["① 앞 내용과 반대되는 예시","② 앞 내용과 같은 방향의 추가 예시","③ 앞 내용의 원인 설명","④ 앞 내용 전체를 부정"],
+   a:1, ex:"<strong>Similarly:</strong> 앞 예시(주식 손절 못함)와 같은 맥락의 또 다른 예시(사망률 vs 생존율)를 도입. '마찬가지로' = 같은 방향 추가. ↔ In contrast / However는 반대 방향."},
+];
+
+// ════════════════════════════════
+// STATE
+// ════════════════════════════════
+let progress = {};
+function loadProg(){ try{ const s=localStorage.getItem('struct5'); if(s) progress=JSON.parse(s); }catch(e){} renderAll(); updateTotal(); }
+function saveProg(){ try{ localStorage.setItem('struct5', JSON.stringify(progress)); }catch(e){} }
+
+// ════════════════════════════════
+// NAV
+// ════════════════════════════════
+function show(idx){
+  document.querySelectorAll('.pass-view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('pv-'+idx).classList.add('active');
+  document.querySelectorAll('.pnav').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  document.querySelectorAll('.bbot').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  window.scrollTo(0,0);
+}
+
+// ════════════════════════════════
+// RENDER
+// ════════════════════════════════
+function renderAll(){ for(let p=0;p<5;p++) renderPass(p); }
+
+function renderPass(p){
+  const qs=QDB.filter(q=>q.p===p);
+  const container=document.getElementById('qs-'+p);
+  if(!container) return;
+  container.innerHTML='';
+  let correct=0;
+  qs.forEach((q,qi)=>{
+    const gIdx=QDB.indexOf(q);
+    const state=progress[gIdx];
+    if(state==='correct') correct++;
+    const div=document.createElement('div');
+    div.className='qitem';
+    div.innerHTML=`
+      <div class="qnum">문제 ${qi+1}</div>
+      <div class="qtext">${q.q}</div>
+      <div class="choices">
+        ${q.c.map((c,ci)=>`<button class="cbtn ${state?(ci===q.a?'correct':(state==='wrong'&&progress['w'+gIdx]===ci?'wrong':'')):''}${state?' disabled':''}"
+          onclick="checkAns(${gIdx},${ci})" ${state?'disabled':''}>${c}</button>`).join('')}
+      </div>
+      <div class="qex ${state?'show':''} ${state==='correct'?'ok':'fail'}" id="ex-${gIdx}">${state?'✅ '+q.ex:''}</div>`;
+    container.appendChild(div);
+  });
+  document.getElementById('sc-'+p).textContent=correct+' / '+qs.length+' 정답';
+  checkDone(p);
+}
+
+function checkAns(gIdx, chosen){
+  const q=QDB[gIdx];
+  const ok=chosen===q.a;
+  progress[gIdx]=ok?'correct':'wrong';
+  progress['w'+gIdx]=chosen;
+  saveProg();
+  const btns=document.getElementById('ex-'+gIdx).previousElementSibling.querySelectorAll('.cbtn');
+  btns.forEach((b,i)=>{ b.disabled=true; if(i===q.a)b.classList.add('correct'); else if(i===chosen&&!ok)b.classList.add('wrong'); });
+  const ex=document.getElementById('ex-'+gIdx);
+  ex.innerHTML='✅ '+q.ex;
+  ex.className='qex show '+(ok?'ok':'fail');
+  renderPassScore(q.p);
+  updateTotal();
+}
+function renderPassScore(p){
+  const qs=QDB.filter(q=>q.p===p);
+  const correct=qs.filter(q=>progress[QDB.indexOf(q)]==='correct').length;
+  document.getElementById('sc-'+p).textContent=correct+' / '+qs.length+' 정답';
+  checkDone(p);
+}
+function checkDone(p){
+  const qs=QDB.filter(q=>q.p===p);
+  const ans=qs.filter(q=>progress[QDB.indexOf(q)]!==undefined).length;
+  document.querySelectorAll('.pnav')[p].classList.toggle('done', ans===qs.length);
+}
+function resetP(p){
+  const qs=QDB.filter(q=>q.p===p);
+  qs.forEach(q=>{ const gi=QDB.indexOf(q); delete progress[gi]; delete progress['w'+gi]; });
+  saveProg(); renderPass(p); updateTotal();
+}
+function updateTotal(){
+  let done=0;
+  for(let p=0;p<5;p++){
+    const qs=QDB.filter(q=>q.p===p);
+    if(qs.filter(q=>progress[QDB.indexOf(q)]!==undefined).length===qs.length) done++;
+  }
+  const pct=Math.round(done/5*100);
+  document.getElementById('total-prog').style.width=pct+'%';
+  document.getElementById('total-label').textContent=done+' / 5 완료';
+}
+
+loadProg();
+</script>
+</body>
+</html>

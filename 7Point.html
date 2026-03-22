@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공무원 영어 독해 7대 유형 | 1~4주차</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff;--bg2:#f7f8fa;--bg3:#eef1f6;--bg4:#e3e8f2;
+  --text:#1a1a1a;--text2:#4a5568;--text3:#8a9ab0;
+  --border:#dde3ef;--border2:#c4ccd8;
+  --blue:#1a5fb4;--blue2:#3a84e8;--blue-l:#e0ebff;--blue-d:#0d3b7a;
+  --green:#2d8a4e;--green-l:#d6f5e3;--green-d:#1a5230;
+  --red:#c0392b;--red-l:#fde8e6;--red-d:#7b2218;
+  --amber:#c17d11;--amber-l:#fef3d0;--amber-d:#6e4700;
+  --purple:#6240c8;--purple-l:#ede8fd;--purple-d:#3a2080;
+  --teal:#1c7a6e;--teal-l:#d4f5f0;--teal-d:#0d4a44;
+  --coral:#b5440e;--coral-l:#fde8dc;--coral-d:#6e2800;
+  --pink:#a0267a;--pink-l:#fce8f4;--pink-d:#601648;
+  --r:12px;--r2:8px;--r3:24px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1f26;--bg2:#242830;--bg3:#2c303a;--bg4:#343844;
+    --text:#eef0f4;--text2:#9aa0b0;--text3:#60687a;
+    --border:#333848;--border2:#464e60;
+    --blue:#4a9eff;--blue-l:#0d2040;--blue-d:#a8d4ff;
+    --green:#4dbd74;--green-l:#0d2818;--green-d:#a8e8c0;
+    --red:#e85c50;--red-l:#2c0e0c;--red-d:#f8b0aa;
+    --amber:#e8a030;--amber-l:#2a1a00;--amber-d:#f8d080;
+    --purple:#9070e8;--purple-l:#1e1440;--purple-d:#c8b8ff;
+    --teal:#30c0a8;--teal-l:#061e1c;--teal-d:#90e0d4;
+    --coral:#e0703a;--coral-l:#2a1208;--coral-d:#f8b890;
+    --pink:#d060a8;--pink-l:#240e1c;--pink-d:#f4a8d8;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* ── HEADER ── */
+.header{background:linear-gradient(135deg,#1a5fb4 0%,#6240c8 100%);padding:0}
+.hdr-top{padding:16px 20px 12px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hdr-title h1{font-size:20px;font-weight:700;color:#fff}
+.hdr-title p{font-size:12px;color:rgba(255,255,255,.72);margin-top:2px}
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog-bar{width:110px;height:8px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.prog-fill{height:8px;background:#fff;border-radius:10px;transition:width .4s}
+.prog-label{font-size:12px;color:rgba(255,255,255,.8);white-space:nowrap}
+
+/* ── TYPE NAV ── */
+.type-nav{display:flex;overflow-x:auto;gap:0;background:rgba(0,0,0,.2);scrollbar-width:none}
+.type-nav::-webkit-scrollbar{display:none}
+.tnav{flex:none;padding:10px 14px;border:none;background:transparent;color:rgba(255,255,255,.65);font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .15s}
+.tnav:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tnav.active{color:#fff;border-bottom-color:#fff;background:rgba(255,255,255,.12)}
+.tnav .tnum{font-size:10px;display:block;opacity:.7;margin-bottom:1px}
+.tnav.done .tnum::after{content:' ✓'}
+
+/* ── LAYOUT ── */
+.content{max-width:900px;margin:0 auto;padding:16px 13px 80px}
+.type-view{display:none}
+.type-view.active{display:block}
+
+/* ── TYPE HEADER ── */
+.type-hdr{border-radius:var(--r);padding:18px 20px;margin-bottom:14px;display:flex;align-items:flex-start;gap:14px}
+.type-icon{width:50px;height:50px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.type-hdr-text h2{font-size:19px;font-weight:700}
+.type-hdr-text p{font-size:13px;margin-top:3px;opacity:.8}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:var(--r3);margin-top:6px}
+
+/* ── STRATEGY BOX ── */
+.strategy-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.sec-title{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px}
+.step-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px}
+.step-body{flex:1;font-size:13px;color:var(--text2);line-height:1.65}
+.step-body strong{color:var(--text);font-weight:700}
+.keyword-box{background:var(--bg2);border-left:4px solid;border-radius:0 var(--r2) var(--r2) 0;padding:11px 14px;margin-top:10px;font-size:13px;color:var(--text2);line-height:1.7}
+.keyword-box code{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12px;font-family:'Courier New',monospace;color:var(--text);margin:1px}
+.time-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 12px;border-radius:var(--r3);margin-bottom:10px}
+
+/* ── PASSAGE ── */
+.passage-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.passage-label{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.passage-meta{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pmeta-tag{font-size:11px;padding:3px 10px;border-radius:var(--r3);font-weight:600}
+.passage-text{font-size:14px;line-height:1.9;color:var(--text);background:var(--bg2);border-radius:var(--r2);padding:16px 18px;border-left:4px solid var(--blue)}
+.passage-text .blank-fill{display:inline-block;border-bottom:2px solid var(--blue);min-width:90px;text-align:center;font-weight:700;color:var(--blue)}
+.passage-text .insert-mark{display:inline-block;background:var(--amber-l);color:var(--amber-d);border:1.5px dashed var(--amber);border-radius:4px;padding:1px 8px;font-size:12px;font-weight:700;margin:0 2px}
+.passage-text .sent-num{font-size:11px;color:var(--text3);font-weight:700;margin-right:4px}
+.order-block{background:var(--bg2);border-radius:var(--r2);padding:14px 16px;margin-top:10px;font-size:14px;line-height:1.8;border-left:4px solid var(--purple)}
+.order-block .ob-label{font-size:11px;font-weight:700;color:var(--purple-d);margin-bottom:6px}
+
+/* ── QUESTION ── */
+.q-wrap{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:10px}
+.q-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.q-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--r3)}
+.q-text{font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px;line-height:1.6}
+.choices{display:flex;flex-direction:column;gap:7px}
+.cbtn{padding:10px 14px;border-radius:var(--r2);border:1.5px solid var(--border2);background:var(--bg2);color:var(--text);font-size:13px;cursor:pointer;text-align:left;transition:all .12s;line-height:1.5}
+.cbtn:hover:not(:disabled){background:var(--bg3);border-color:var(--border2)}
+.cbtn.correct{background:var(--green-l);border-color:var(--green);color:var(--green-d);font-weight:600}
+.cbtn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red-d)}
+.cbtn:disabled{cursor:default}
+.q-explain{margin-top:12px;padding:12px 14px;border-radius:var(--r2);font-size:13px;line-height:1.7;display:none}
+.q-explain.show{display:block}
+.q-explain.ok{background:var(--green-l);color:var(--green-d)}
+.q-explain.fail{background:var(--red-l);color:var(--red-d)}
+.score-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.score-badge{font-size:13px;font-weight:600;padding:5px 14px;border-radius:var(--r3);background:var(--bg3);color:var(--text2);border:1.5px solid var(--border2)}
+.reset-btn{padding:5px 14px;border-radius:var(--r3);border:1.5px solid var(--border2);background:var(--bg);color:var(--text3);font-size:13px;cursor:pointer}
+.reset-btn:hover{background:var(--bg2)}
+
+/* ── LOGIC MAP ── */
+.logic-map{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.lm-row{display:flex;align-items:center;gap:8px}
+.lm-box{background:var(--blue-l);border:1.5px solid var(--blue);border-radius:var(--r2);padding:8px 14px;font-size:13px;font-weight:600;color:var(--blue-d);flex:1;text-align:center}
+.lm-arrow{font-size:18px;color:var(--text3)}
+.lm-conn{font-size:11px;color:var(--amber-d);background:var(--amber-l);padding:2px 8px;border-radius:var(--r3);font-weight:700;text-align:center}
+
+/* ── CONNECTOR TABLE ── */
+.conn-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.conn-table th{background:var(--bg3);padding:8px 10px;text-align:left;font-weight:700;color:var(--text2);border:1px solid var(--border)}
+.conn-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.65}
+.conn-table tr:nth-child(even) td{background:var(--bg2)}
+code.tag{background:var(--blue-l);color:var(--blue-d);border-radius:4px;padding:1px 6px;font-family:'Courier New',monospace;font-size:12px}
+
+/* ── BOTTOM NAV ── */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--border);display:flex;gap:0;z-index:100;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.bbot{flex:1;padding:9px 3px 7px;border:none;background:transparent;color:var(--text3);font-size:10px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .15s}
+.bbot .bi{font-size:17px;line-height:1}
+.bbot.active{color:var(--blue)}
+.bbot:hover{color:var(--text)}
+
+/* helpers */
+em.kw{background:var(--amber-l);color:var(--amber-d);font-style:normal;font-weight:700;padding:1px 4px;border-radius:3px}
+em.ok{color:var(--green);font-style:normal;font-weight:700}
+em.no{color:var(--red);font-style:normal;font-weight:700;text-decoration:line-through}
+
+@media(max-width:540px){
+  .type-hdr{flex-direction:column}
+  .lm-row{flex-direction:column;align-items:stretch}
+  .lm-arrow{transform:rotate(90deg);text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="hdr-top">
+    <div class="hdr-title">
+      <h1>📖 독해 7대 유형 완전정복</h1>
+      <p>1~4주차 · 풀이 전략 + 연결어 + 기출 지문 실전 연습</p>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bar"><div class="prog-fill" id="total-prog" style="width:0%"></div></div>
+      <span class="prog-label" id="total-label">0 / 7 완료</span>
+    </div>
+  </div>
+  <div class="type-nav" id="type-nav">
+    <button class="tnav active" onclick="show(0)"><span class="tnum">T1</span>주제·제목</button>
+    <button class="tnav" onclick="show(1)"><span class="tnum">T2</span>목적·요지</button>
+    <button class="tnav" onclick="show(2)"><span class="tnum">T3</span>내용일치</button>
+    <button class="tnav" onclick="show(3)"><span class="tnum">T4</span>빈칸추론</button>
+    <button class="tnav" onclick="show(4)"><span class="tnum">T5</span>글의순서</button>
+    <button class="tnav" onclick="show(5)"><span class="tnum">T6</span>문장삽입</button>
+    <button class="tnav" onclick="show(6)"><span class="tnum">T7</span>흐름무관</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════
+  T1: 주제 · 제목
+══════════════════════════════════════════ -->
+<div class="type-view active" id="tv-0">
+  <div class="type-hdr" style="background:var(--blue-l);border:1.5px solid var(--blue)">
+    <div class="type-icon" style="background:var(--blue);color:#fff">💡</div>
+    <div class="type-hdr-text">
+      <h2 style="color:var(--blue-d)">T1 — 주제 · 제목 추론</h2>
+      <p style="color:var(--blue-d)">글 전체가 말하려는 핵심 메시지를 한 문장으로 압축한다</p>
+      <span class="chip" style="background:var(--blue-l);color:var(--blue-d)">목표 시간 90초</span>
+      <span class="chip" style="background:var(--blue);color:#fff;margin-left:6px">빈출 ★★★★★</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="sec-title">⚡ 3단계 풀이 전략</div>
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num" style="background:var(--blue);color:#fff">1</div>
+        <div class="step-body"><strong>첫 문장 & 마지막 문장 우선 독해</strong><br>공무원 영어 지문은 두berlaymont 구조가 많다. 첫 문장(화제 제시)과 마지막 문장(결론)에 주제가 집중된다.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--blue);color:#fff">2</div>
+        <div class="step-body"><strong>반복 키워드 = 주제어</strong><br>지문 전체에서 2회 이상 반복되는 명사·개념이 주제의 핵심이다. 처음 읽으며 밑줄 표시.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--blue);color:#fff">3</div>
+        <div class="step-body"><strong>선지 소거: 너무 넓거나 좁은 것 제거</strong><br>한 예시만 다루는 선지(너무 좁음), 지문에 없는 개념을 포함한 선지(너무 넓음)를 제거한다.</div>
+      </div>
+    </div>
+    <div class="keyword-box" style="border-color:var(--blue)">
+      <strong style="color:var(--blue-d)">🚨 함정 패턴:</strong><br>
+      • 첫 문장이 반전 소재(예시·일화)인 경우 → 두 번째 문장부터 진짜 주제<br>
+      • <code>However</code> / <code>But</code> 뒤가 진짜 주제인 경우 다수<br>
+      • 제목 유형은 주제보다 함축적·비유적 표현 허용 (동명사·명사구 형태)
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">📄 기출 변형 지문 1</div>
+    <div class="passage-meta">
+      <span class="pmeta-tag" style="background:var(--blue-l);color:var(--blue-d)">환경·캠페인</span>
+      <span class="pmeta-tag" style="background:var(--bg3);color:var(--text2)">약 160단어</span>
+    </div>
+    <div class="passage-text">
+      Each year in July, people all over the world aim to exclude common plastic waste items from their daily life, opting instead for reusable containers or those made from biodegradable materials. The vision started in Western Australia in 2011 and has since spread across the world to help promote the goal of stopping the earth from becoming further saturated with plastic materials which are part of our convenience lifestyle.<br><br>
+      Lots of items are designed to be used once and disposed of. They fill up bins in homes, schools, at work and on streets across the world. Plastic bags, straws, coffee stirrers, soda and water bottles and most food packaging are examples of single-use plastic. If you choose to go plastic free, we want to hear about your experience — whether you choose to do it for a day, a week or the whole month.
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">❓ 문제</div>
+    <div class="score-row">
+      <span class="score-badge" id="sc-t0">0 / 2 정답</span>
+      <button class="reset-btn" onclick="resetT(0)">초기화</button>
+    </div>
+    <div id="qs-t0"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  T2: 목적 · 요지
+══════════════════════════════════════════ -->
+<div class="type-view" id="tv-1">
+  <div class="type-hdr" style="background:var(--green-l);border:1.5px solid var(--green)">
+    <div class="type-icon" style="background:var(--green);color:#fff">🎯</div>
+    <div class="type-hdr-text">
+      <h2 style="color:var(--green-d)">T2 — 목적 · 요지 파악</h2>
+      <p style="color:var(--green-d)">필자가 글을 쓴 이유 또는 전달하려는 핵심 주장을 찾는다</p>
+      <span class="chip" style="background:var(--green-l);color:var(--green-d)">목표 시간 60초</span>
+      <span class="chip" style="background:var(--green);color:#fff;margin-left:6px">빈출 ★★★★☆</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="sec-title">⚡ 풀이 전략</div>
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num" style="background:var(--green);color:#fff">1</div>
+        <div class="step-body"><strong>글의 유형 먼저 파악</strong><br>이메일·안내문·공고문 → <em class="kw">목적</em> 유형 (to inform / to request / to apologize)<br>논설·설명문 → <em class="kw">요지</em> 유형 (should / must / it is important that)</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--green);color:#fff">2</div>
+        <div class="step-body"><strong>도입부 2~3줄에서 방향 결정</strong><br>I am writing to / The purpose of this letter is to / We would like to → 목적 직접 명시</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--green);color:#fff">3</div>
+        <div class="step-body"><strong>결론부 한 줄로 최종 확인</strong><br>Therefore / In conclusion / Thus 뒤에 요지가 집약되는 경우 많음</div>
+      </div>
+    </div>
+    <div class="keyword-box" style="border-color:var(--green)">
+      <strong style="color:var(--green-d)">📌 목적 선지 패턴 (반드시 암기):</strong><br>
+      <code>to inform</code> 알리기 위해 &nbsp;|&nbsp; <code>to request</code> 요청하기 위해 &nbsp;|&nbsp; <code>to complain</code> 불만 제기<br>
+      <code>to apologize</code> 사과 &nbsp;|&nbsp; <code>to introduce</code> 소개 &nbsp;|&nbsp; <code>to advertise</code> 홍보<br>
+      <code>to remind</code> 상기시키기 위해 &nbsp;|&nbsp; <code>to encourage</code> 격려·독려
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">📄 기출 변형 지문 2</div>
+    <div class="passage-meta">
+      <span class="pmeta-tag" style="background:var(--green-l);color:var(--green-d)">이메일·민원</span>
+      <span class="pmeta-tag" style="background:var(--bg3);color:var(--text2)">약 140단어</span>
+    </div>
+    <div class="passage-text">
+      Dear City Councilmember,<br><br>
+      I am writing to draw your attention to the deteriorating condition of Riverside Park, which has long served as a vital green space for our community. Over the past two years, several of the park's pathways have become dangerously uneven due to root damage, and the public restrooms have remained out of service for months.<br><br>
+      While I understand that budget constraints exist, the park is used daily by elderly residents, families with young children, and individuals with mobility challenges. The current state of disrepair is not only inconvenient but poses genuine safety risks.<br><br>
+      I respectfully urge you to prioritize the restoration of Riverside Park in the upcoming budget session and to direct the relevant city departments to begin inspections as soon as possible. Our community deserves a safe and welcoming public space.<br><br>
+      Sincerely, A Concerned Resident
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">❓ 문제</div>
+    <div class="score-row">
+      <span class="score-badge" id="sc-t1">0 / 2 정답</span>
+      <button class="reset-btn" onclick="resetT(1)">초기화</button>
+    </div>
+    <div id="qs-t1"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  T3: 내용 일치·불일치
+══════════════════════════════════════════ -->
+<div class="type-view" id="tv-2">
+  <div class="type-hdr" style="background:var(--amber-l);border:1.5px solid var(--amber)">
+    <div class="type-icon" style="background:var(--amber);color:#fff">✅</div>
+    <div class="type-hdr-text">
+      <h2 style="color:var(--amber-d)">T3 — 내용 일치 · 불일치</h2>
+      <p style="color:var(--amber-d)">선지 키워드로 본문의 특정 구간만 정밀 탐색한다</p>
+      <span class="chip" style="background:var(--amber-l);color:var(--amber-d)">목표 시간 2분</span>
+      <span class="chip" style="background:var(--amber);color:#fff;margin-left:6px">빈출 ★★★★★</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="sec-title">⚡ 풀이 전략</div>
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num" style="background:var(--amber);color:#fff">1</div>
+        <div class="step-body"><strong>선지 키워드 먼저 체크 (지문 읽기 전!)</strong><br>각 선지의 핵심 명사·숫자·고유명사에 동그라미 → 본문에서 그 부분만 탐색</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--amber);color:#fff">2</div>
+        <div class="step-body"><strong>전문 독해 금지 — 선지 순서대로 본문 탐색</strong><br>선지 ①의 키워드 → 본문 1~2문장 확인 → 선지 ②로 이동. 전체를 다 읽지 않는다.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--amber);color:#fff">3</div>
+        <div class="step-body"><strong>함정 패턴 주의</strong><br>날짜·수치의 변형 / 'not'의 삽입·삭제 / 주어와 목적어 바꾸기 / 부분→전체 과장</div>
+      </div>
+    </div>
+    <div class="keyword-box" style="border-color:var(--amber)">
+      <strong style="color:var(--amber-d)">🚨 대표 함정 유형:</strong><br>
+      본문: "The camp runs <em class="ok">except the week of June 30</em>."<br>
+      함정 선지: "캠프는 6월 내내 쉬는 기간 없이 운영된다." → <em class="no">불일치</em>
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">📄 기출 변형 지문 3</div>
+    <div class="passage-meta">
+      <span class="pmeta-tag" style="background:var(--amber-l);color:var(--amber-d)">안내문·캠프</span>
+      <span class="pmeta-tag" style="background:var(--bg3);color:var(--text2)">약 150단어</span>
+    </div>
+    <div class="passage-text">
+      <strong>Kids Summer Art Camp — Session Information</strong><br><br>
+      Our Kids Summer Art Camp runs every week from June 16 to August 8, except for the week of June 30 to July 4 (Independence Day break). Sessions are held Monday through Friday, 9 a.m. to 3 p.m.<br><br>
+      • <strong>Ages:</strong> 6 to 14 years old<br>
+      • <strong>Cost:</strong> $250 per week (sibling discount: 10% off for the second child)<br>
+      • <strong>Materials:</strong> All art supplies are included in the fee<br>
+      • <strong>Registration:</strong> Online registration closes two weeks before each session begins<br>
+      • <strong>Lunch:</strong> Campers should bring their own lunch and two snacks<br><br>
+      All instructors hold a degree in Fine Arts and have completed background checks. Limited spots are available, so early registration is strongly encouraged.
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">❓ 문제</div>
+    <div class="score-row">
+      <span class="score-badge" id="sc-t2">0 / 2 정답</span>
+      <button class="reset-btn" onclick="resetT(2)">초기화</button>
+    </div>
+    <div id="qs-t2"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  T4: 빈칸 추론
+══════════════════════════════════════════ -->
+<div class="type-view" id="tv-3">
+  <div class="type-hdr" style="background:var(--purple-l);border:1.5px solid var(--purple)">
+    <div class="type-icon" style="background:var(--purple);color:#fff">🔍</div>
+    <div class="type-hdr-text">
+      <h2 style="color:var(--purple-d)">T4 — 빈칸 추론</h2>
+      <p style="color:var(--purple-d)">빈칸 전후 문장의 논리 흐름을 파악하여 가장 적절한 표현 선택</p>
+      <span class="chip" style="background:var(--purple-l);color:var(--purple-d)">목표 시간 2분 30초</span>
+      <span class="chip" style="background:var(--purple);color:#fff;margin-left:6px">빈출 ★★★★★</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="sec-title">⚡ 풀이 전략</div>
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num" style="background:var(--purple);color:#fff">1</div>
+        <div class="step-body"><strong>빈칸 앞뒤 문장 집중 분석</strong><br>빈칸 바로 앞 문장 = 빈칸의 근거 / 빈칸 바로 뒤 문장 = 빈칸의 구체화·예시</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--purple);color:#fff">2</div>
+        <div class="step-body"><strong>논리 연결어 확인</strong><br>빈칸 주변 However / Therefore / For example / In addition 등으로 방향 결정</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--purple);color:#fff">3</div>
+        <div class="step-body"><strong>선지 대입 후 전체 흐름 검증</strong><br>대입 후 지문 전체와 논리적으로 어울리는지 확인. 너무 극단적이거나 무관한 선지 제거.</div>
+      </div>
+    </div>
+    <table class="conn-table">
+      <tr><th>연결어</th><th>의미</th><th>빈칸 방향</th></tr>
+      <tr><td><code class="tag">However / But</code></td><td>역접·대조</td><td>앞 내용과 반대 방향</td></tr>
+      <tr><td><code class="tag">Therefore / Thus</code></td><td>결과·결론</td><td>앞 내용의 당연한 귀결</td></tr>
+      <tr><td><code class="tag">For example</code></td><td>예시</td><td>앞 주장의 구체적 사례</td></tr>
+      <tr><td><code class="tag">In addition / Moreover</code></td><td>추가</td><td>앞과 같은 방향·동류</td></tr>
+      <tr><td><code class="tag">In other words</code></td><td>환언</td><td>앞 내용을 다른 말로</td></tr>
+    </table>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">📄 기출 변형 지문 4</div>
+    <div class="passage-meta">
+      <span class="pmeta-tag" style="background:var(--purple-l);color:var(--purple-d)">심리·행동경제</span>
+      <span class="pmeta-tag" style="background:var(--bg3);color:var(--text2)">약 180단어</span>
+    </div>
+    <div class="passage-text">
+      Active listening is an art, a skill and a discipline that takes a high degree of self-control. To develop good listening skills, you need to understand what is involved in effective communication and develop the techniques to sit quietly and listen. This involves ignoring your own needs and focusing on the person speaking — a task made more difficult by the way the human brain works.<br><br>
+      When someone talks to you, your brain immediately begins processing the words, body language, tone, inflection and perceived meanings. Instead of hearing one noise, you hear two: the noise the other person is making and the noise in your own head. Unless you train yourself to remain vigilant, the brain usually ends up paying attention to the noise in your own head.<br><br>
+      Hearing becomes listening only when you pay attention to what the person is saying and follow it very closely. In other words, active listening requires <span class="blank-fill">①</span>.
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">❓ 문제</div>
+    <div class="score-row">
+      <span class="score-badge" id="sc-t3">0 / 2 정답</span>
+      <button class="reset-btn" onclick="resetT(3)">초기화</button>
+    </div>
+    <div id="qs-t3"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  T5: 글의 순서
+══════════════════════════════════════════ -->
+<div class="type-view" id="tv-4">
+  <div class="type-hdr" style="background:var(--teal-l);border:1.5px solid var(--teal)">
+    <div class="type-icon" style="background:var(--teal);color:#fff">🔀</div>
+    <div class="type-hdr-text">
+      <h2 style="color:var(--teal-d)">T5 — 글의 순서 배열</h2>
+      <p style="color:var(--teal-d)">연결어·지시어·대명사를 단서로 논리 흐름을 재구성한다</p>
+      <span class="chip" style="background:var(--teal-l);color:var(--teal-d)">목표 시간 2분</span>
+      <span class="chip" style="background:var(--teal);color:#fff;margin-left:6px">빈출 ★★★★☆</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="sec-title">⚡ 풀이 전략</div>
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num" style="background:var(--teal);color:#fff">1</div>
+        <div class="step-body"><strong>(A)(B)(C) 각 첫 문장만 읽기</strong><br>연결어(However / Therefore / Additionally)와 지시어(this / these / such)가 어디에 연결되는지 파악</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--teal);color:#fff">2</div>
+        <div class="step-body"><strong>정관사 The + 명사 = 앞에 나온 개념</strong><br>'The discovery / The result / The problem' → 앞 단락에서 이미 소개된 명사</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--teal);color:#fff">3</div>
+        <div class="step-body"><strong>As a result / In addition → 순서 고정</strong><br>'As a result'가 있으면 원인 단락이 반드시 앞에 와야 함</div>
+      </div>
+    </div>
+    <div class="logic-map">
+      <div class="lm-row">
+        <div class="lm-box">주어진 글<br><span style="font-size:11px;font-weight:400">도입·화제 제시</span></div>
+        <div class="lm-arrow">→</div>
+        <div class="lm-box" style="background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)">원인·배경<br><span style="font-size:11px">This / The problem</span></div>
+        <div class="lm-arrow">→</div>
+        <div class="lm-box" style="background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)">결과·구체화<br><span style="font-size:11px">As a result / Therefore</span></div>
+        <div class="lm-arrow">→</div>
+        <div class="lm-box" style="background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)">추가·결론<br><span style="font-size:11px">Additionally / In sum</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">📄 기출 변형 지문 5</div>
+    <div class="passage-meta">
+      <span class="pmeta-tag" style="background:var(--teal-l);color:var(--teal-d)">심리·소비</span>
+      <span class="pmeta-tag" style="background:var(--bg3);color:var(--text2)">약 200단어</span>
+    </div>
+    <div class="passage-text">
+      The holiday season is a time to give thanks and spend time with family, but if you are not careful, it can also be a time when you overspend on purchases. People have an innate impulse to overspend — experts say they are 'wired' to be consumers.<br><br>
+      <div class="order-block">
+        <div class="ob-label">(A)</div>
+        Additionally, consumers may feel social pressure to spend more than they would like because they do not want to appear cheap. Many companies also promote deals during the holidays that encourage people to spend more than usual.
+      </div>
+      <div class="order-block" style="border-color:var(--purple);margin-top:8px">
+        <div class="ob-label" style="color:var(--purple-d)">(B)</div>
+        The short-term gratification of giving gifts to loved ones can eclipse the long-term focus needed to manage money wisely. That is where many people fall short.
+      </div>
+      <div class="order-block" style="border-color:var(--green);margin-top:8px">
+        <div class="ob-label" style="color:var(--green-d)">(C)</div>
+        We can overspend because our long-term goals are much more abstract, and it actually requires extra cognitive processing to delay instant gratification.
+      </div>
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">❓ 문제</div>
+    <div class="score-row">
+      <span class="score-badge" id="sc-t4">0 / 2 정답</span>
+      <button class="reset-btn" onclick="resetT(4)">초기화</button>
+    </div>
+    <div id="qs-t4"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  T6: 문장 삽입
+══════════════════════════════════════════ -->
+<div class="type-view" id="tv-5">
+  <div class="type-hdr" style="background:var(--coral-l);border:1.5px solid var(--coral)">
+    <div class="type-icon" style="background:var(--coral);color:#fff">📌</div>
+    <div class="type-hdr-text">
+      <h2 style="color:var(--coral-d)">T6 — 문장 삽입</h2>
+      <p style="color:var(--coral-d)">주어진 문장의 연결어·지시어를 분석해 삽입 위치를 찾는다</p>
+      <span class="chip" style="background:var(--coral-l);color:var(--coral-d)">목표 시간 2분</span>
+      <span class="chip" style="background:var(--coral);color:#fff;margin-left:6px">빈출 ★★★★☆</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="sec-title">⚡ 풀이 전략</div>
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num" style="background:var(--coral);color:#fff">1</div>
+        <div class="step-body"><strong>주어진 문장 분석 3요소</strong><br>① 연결어(However / In other words / Therefore) → 앞과의 논리 관계 파악<br>② 지시어(this / these / such) → 앞에 이 단어의 선행어가 있어야 함<br>③ 대명사(it / they / he) → 앞에 지칭 대상이 있어야 함</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--coral);color:#fff">2</div>
+        <div class="step-body"><strong>삽입 후 앞·뒤 연결 검증</strong><br>삽입한 위치 앞 문장 → 주어진 문장 → 뒤 문장이 자연스럽게 이어지는지 확인</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--coral);color:#fff">3</div>
+        <div class="step-body"><strong>뒤 문장이 구체적 예시이면 정답 위치</strong><br>주어진 문장이 일반 원칙·요약이고 뒤 문장이 구체적 예시("For example...")로 연결되면 정답</div>
+      </div>
+    </div>
+    <div class="keyword-box" style="border-color:var(--coral)">
+      <strong style="color:var(--coral-d)">🚨 핵심 단서어:</strong><br>
+      <code>In other words</code> → 앞 내용의 환언 뒤에 삽입<br>
+      <code>However / Nevertheless</code> → 앞에 반대되는 긍정/부정 내용 있어야 함<br>
+      <code>This / These / Such</code> → 삽입 위치 바로 앞에 선행어 있어야 함
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">📄 기출 변형 지문 6</div>
+    <div class="passage-meta">
+      <span class="pmeta-tag" style="background:var(--coral-l);color:var(--coral-d)">정보·미디어</span>
+      <span class="pmeta-tag" style="background:var(--bg3);color:var(--text2)">약 170단어</span>
+    </div>
+    <div class="passage-text">
+      <strong>주어진 문장:</strong><br>
+      <div style="background:var(--amber-l);border:1.5px dashed var(--amber);border-radius:var(--r2);padding:10px 14px;margin:8px 0;font-weight:600;color:var(--amber-d)">
+        In other words, regulating your information diet is not about avoidance but about deliberate, scheduled engagement.
+      </div>
+      <br>
+      When you learn to drive, you are taught to maintain a level of situational awareness that is wide enough to help you anticipate problems but not so wide that it distracts you. <span class="insert-mark">①</span> You need to know what is going on around you that might affect your life and work, but not what is irrelevant to these things. <span class="insert-mark">②</span> I am not advocating a "full ostrich" model of ignoring the outside world entirely. <span class="insert-mark">③</span> Rather, I mean to recommend ordering your information intake so that extraneous stuff does not eat up your attention. <span class="insert-mark">④</span> Perhaps you could decide to read the news for 30 minutes in the morning and spend time on social media for 30 minutes at the end of the day.
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">❓ 문제</div>
+    <div class="score-row">
+      <span class="score-badge" id="sc-t5">0 / 2 정답</span>
+      <button class="reset-btn" onclick="resetT(5)">초기화</button>
+    </div>
+    <div id="qs-t5"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  T7: 흐름 무관 문장
+══════════════════════════════════════════ -->
+<div class="type-view" id="tv-6">
+  <div class="type-hdr" style="background:var(--pink-l);border:1.5px solid var(--pink)">
+    <div class="type-icon" style="background:var(--pink);color:#fff">✂️</div>
+    <div class="type-hdr-text">
+      <h2 style="color:var(--pink-d)">T7 — 흐름 무관 문장</h2>
+      <p style="color:var(--pink-d)">중심 키워드와 무관한 문장을 선택한다</p>
+      <span class="chip" style="background:var(--pink-l);color:var(--pink-d)">목표 시간 90초</span>
+      <span class="chip" style="background:var(--pink);color:#fff;margin-left:6px">빈출 ★★★☆☆</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="sec-title">⚡ 풀이 전략</div>
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num" style="background:var(--pink);color:#fff">1</div>
+        <div class="step-body"><strong>첫 문장에서 중심 키워드 설정</strong><br>첫 문장 읽고 글의 핵심 주제어 2~3개를 추출. 이후 모든 문장이 이 키워드와 연결되는지 확인.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--pink);color:#fff">2</div>
+        <div class="step-body"><strong>각 문장마다 키워드 연결 체크</strong><br>연결되면 ✓, 애매하면 △, 무관하면 ✗ 표시. ✗가 하나이면 정답.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:var(--pink);color:#fff">3</div>
+        <div class="step-body"><strong>관련 소재이지만 핵심 주제에서 이탈한 것 주의</strong><br>같은 분야(농업/환경) 내용이어도 글의 논점(청년 농업인의 도전)과 무관하면 정답</div>
+      </div>
+    </div>
+    <div class="keyword-box" style="border-color:var(--pink)">
+      <strong style="color:var(--pink-d)">🚨 출제 패턴:</strong><br>
+      • 논점이 '청년 농업인의 어려움' → 기후변화 통계 문장이 삽입 (유사 소재로 혼동)<br>
+      • 논점이 '미세플라스틱 위험' → 어업 산업 규모 문장 삽입 (분야는 같지만 논점 이탈)<br>
+      • 관련 분야처럼 보이는 문장이 정답인 경우가 약 60%
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">📄 기출 변형 지문 7</div>
+    <div class="passage-meta">
+      <span class="pmeta-tag" style="background:var(--pink-l);color:var(--pink-d)">농업·개발도상국</span>
+      <span class="pmeta-tag" style="background:var(--bg3);color:var(--text2)">약 160단어</span>
+    </div>
+    <div class="passage-text">
+      Young people are fast learners who are energetic, active, and have a 'can-do' mentality. Given the support and right opportunities, they can take the lead in their own development as well as the development of their communities. <span class="sent-num">①</span> In many developing countries, agriculture is still the largest employer and young farmers play an important role in ensuring food security for future generations. <span class="sent-num">②</span> Climate scientists predict that global temperatures will rise by two degrees by the end of this century, posing significant threats to agricultural output worldwide. <span class="sent-num">③</span> However, young farmers face many challenges; for example, it is very difficult to own land or get a loan if you do not have collateral. <span class="sent-num">④</span> Working in agriculture requires substantial and long-term investments, and it is also quite risky because it relies heavily on climate conditions.
+    </div>
+  </div>
+
+  <div class="passage-card">
+    <div class="passage-label">❓ 문제</div>
+    <div class="score-row">
+      <span class="score-badge" id="sc-t6">0 / 2 정답</span>
+      <button class="reset-btn" onclick="resetT(6)">초기화</button>
+    </div>
+    <div id="qs-t6"></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-bar">
+  <button class="bbot active" id="bb-0" onclick="show(0)"><span class="bi">💡</span>주제</button>
+  <button class="bbot" id="bb-1" onclick="show(1)"><span class="bi">🎯</span>목적</button>
+  <button class="bbot" id="bb-2" onclick="show(2)"><span class="bi">✅</span>일치</button>
+  <button class="bbot" id="bb-3" onclick="show(3)"><span class="bi">🔍</span>빈칸</button>
+  <button class="bbot" id="bb-4" onclick="show(4)"><span class="bi">🔀</span>순서</button>
+  <button class="bbot" id="bb-5" onclick="show(5)"><span class="bi">📌</span>삽입</button>
+  <button class="bbot" id="bb-6" onclick="show(6)"><span class="bi">✂️</span>무관</button>
+</div>
+
+<script>
+// ════════════════════════════════════
+// QUESTION DATA  (typeIdx, qText, choices[], ansIdx, explain)
+// ════════════════════════════════════
+const QD = [
+  // T1 주제·제목 (type 0)
+  { t:0, q:"위 글의 주제로 가장 적절한 것은?",
+    c:["① a campaign to eliminate single-use plastic from daily life",
+       "② the history of plastic recycling in Western Australia",
+       "③ the economic impact of plastic pollution on wildlife",
+       "④ how businesses profit from biodegradable products"],
+    a:0, ex:"<strong>주제 근거:</strong> 첫 문장에서 'aim to exclude common plastic waste'가 핵심 화제이며 지문 전체가 플라스틱 사용 줄이기 캠페인을 다룹니다. ②는 너무 좁고(호주만), ③④는 지문에 없는 내용입니다." },
+  { t:0, q:"위 글의 제목으로 가장 적절한 것은?",
+    c:["① The Hidden Costs of Convenience Packaging",
+       "② Go Plastic Free: A Global Movement",
+       "③ Western Australia's Recycling Success Story",
+       "④ How Single-Use Items Transformed Modern Retail"],
+    a:1, ex:"<strong>제목 근거:</strong> 'No Plastic July' 캠페인의 전 세계적 확산이 핵심. ②의 'Go Plastic Free: A Global Movement'가 내용을 가장 잘 함축합니다. ③은 호주에만 한정되어 너무 좁습니다." },
+
+  // T2 목적·요지 (type 1)
+  { t:1, q:"위 글의 목적으로 가장 적절한 것은?",
+    c:["① to praise the councilmember for recent park improvements",
+       "② to request urgent restoration of a neglected public park",
+       "③ to report a crime that occurred at Riverside Park",
+       "④ to propose a new park construction project"],
+    a:1, ex:"<strong>목적 근거:</strong> 'I respectfully urge you to prioritize the restoration of Riverside Park'에서 목적이 명확히 드러납니다. 공원 복원을 촉구하는 것이 핵심이며, ①③④는 지문과 무관합니다." },
+  { t:1, q:"밑줄 친 표현 'draw your attention to'의 의미로 가장 적절한 것은?",
+    c:["① to criticize you for ignoring","② to ask you to notice and consider","③ to provide statistics about","④ to express gratitude for"],
+    a:1, ex:"<strong>어휘 추론:</strong> 'draw attention to'는 '~에 주의를 기울이게 하다'는 뜻. 문맥상 공원 문제를 의원에게 주목시키려는 목적이므로 ② '알아주시기를 요청하다'가 적절합니다." },
+
+  // T3 내용 일치 (type 2)
+  { t:2, q:"위 글의 내용과 일치하지 않는 것은?",
+    c:["① 캠프는 6월 16일부터 8월 8일까지 운영된다.",
+       "② 6월 30일 주에는 캠프가 열리지 않는다.",
+       "③ 모든 미술 재료는 수강료에 포함되어 있다.",
+       "④ 점심 식사는 캠프에서 제공된다."],
+    a:3, ex:"<strong>불일치 근거:</strong> 지문에 'Campers should bring their own lunch and two snacks'라고 명시되어 있으므로, ④ '점심을 캠프에서 제공한다'는 불일치입니다." },
+  { t:2, q:"위 글의 내용과 일치하는 것은?",
+    c:["① 캠프는 6월 내내 쉬는 기간 없이 운영된다.",
+       "② 두 번째 자녀는 수강료가 전액 면제된다.",
+       "③ 강사들은 미술 학위 소지자이다.",
+       "④ 등록은 캠프 당일까지 가능하다."],
+    a:2, ex:"<strong>일치 근거:</strong> 'All instructors hold a degree in Fine Arts'가 ③과 일치합니다. ①은 6/30 주가 휴강이므로 불일치, ②는 10% 할인이지 전액 면제가 아님, ④는 2주 전 마감이므로 불일치." },
+
+  // T4 빈칸 추론 (type 3)
+  { t:3, q:"빈칸 ①에 들어갈 말로 가장 적절한 것은?",
+    c:["① the ability to suppress your own inner noise and focus on the speaker",
+       "② advanced technology to filter background sounds",
+       "③ a quiet environment free from all distractions",
+       "④ the ability to speak clearly and concisely"],
+    a:0, ex:"<strong>빈칸 근거:</strong> 지문 전체가 '자신의 내면 소리(noise in your own head)를 억제하고 상대방에게 집중하는 것'이 진정한 경청임을 설명합니다. 'Unless you train yourself to remain vigilant...'가 핵심 근거." },
+  { t:3, q:"위 글의 요지로 가장 적절한 것은?",
+    c:["① 뇌는 자동으로 외부 소음을 차단하는 기능을 가지고 있다.",
+       "② 경청은 상대방의 말에 의도적으로 주의를 기울이는 훈련이 필요하다.",
+       "③ 효과적인 의사소통은 말하기 기술에 달려 있다.",
+       "④ 조용한 환경이 집중력 향상에 가장 중요한 요소이다."],
+    a:1, ex:"<strong>요지 근거:</strong> 'Active listening is...a discipline that takes a high degree of self-control'과 'Hearing becomes listening only when you pay attention'에서 요지가 도출됩니다." },
+
+  // T5 글의 순서 (type 4)
+  { t:4, q:"주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?",
+    c:["① (A) − (B) − (C)","② (B) − (A) − (C)","③ (B) − (C) − (A)","④ (C) − (B) − (A)"],
+    a:2, ex:"<strong>순서 근거:</strong> (B) '선물의 단기 만족이 장기 재정 관리를 방해한다 → That is where many people fall short.' → (C) '장기 목표가 추상적이라 즉각적 만족 지연이 어렵다(이유 구체화)' → (A) 'Additionally(추가)' 사회적 압력과 기업 마케팅이 추가 요인으로 제시됩니다." },
+  { t:4, q:"위 글에서 과소비의 원인으로 언급되지 않은 것은?",
+    c:["① 단기적 만족감의 강렬함","② 추상적인 장기 목표","③ 사회적 압력과 체면","④ 가계 부채와 이자 부담"],
+    a:3, ex:"<strong>내용 확인:</strong> 지문에서 ① 단기 만족(B), ② 장기 목표의 추상성(C), ③ 사회적 압력(A)은 모두 언급됩니다. ④ 가계 부채와 이자 부담은 지문에 전혀 나오지 않습니다." },
+
+  // T6 문장 삽입 (type 5)
+  { t:5, q:"주어진 문장이 들어갈 위치로 가장 적절한 것은?",
+    c:["① ①번 위치","② ②번 위치","③ ③번 위치","④ ④번 위치"],
+    a:3, ex:"<strong>삽입 근거:</strong> 주어진 문장 'In other words, regulating your information diet is not about avoidance but about deliberate, scheduled engagement.'는 'not about avoidance(= full ostrich 모델 거부)'와 'scheduled engagement(= 30분씩 시간 배정)'를 연결합니다. ④ 뒤의 '아침 30분 뉴스, 저녁 30분 SNS'가 구체적 예시로 자연스럽게 연결됩니다." },
+  { t:5, q:"밑줄 친 'extraneous'의 의미로 가장 적절한 것은?",
+    c:["① 필수적인","② 무관하고 불필요한","③ 흥미로운","④ 복잡하고 어려운"],
+    a:1, ex:"<strong>어휘 추론:</strong> 'extraneous stuff does not eat up your attention'에서 문맥상 '주제와 무관하고 불필요한 것들'이 주의력을 낭비하지 않도록 정보 섭취를 조절하라는 의미입니다. = irrelevant / unnecessary." },
+
+  // T7 흐름 무관 (type 6)
+  { t:6, q:"다음 글에서 전체 흐름과 관계없는 문장은?",
+    c:["① 첫 번째 문장 (①)","② 두 번째 문장 (②)","③ 세 번째 문장 (③)","④ 네 번째 문장 (④)"],
+    a:1, ex:"<strong>무관 근거:</strong> 지문의 중심 주제는 '개발도상국 청년 농업인의 역할과 도전'입니다. ② '기후 과학자들이 이 세기 말까지 지구 온도가 2도 상승할 것을 예측한다'는 기후변화 통계로, 청년 농업인의 도전이라는 논점에서 이탈합니다." },
+  { t:6, q:"위 글의 주제로 가장 적절한 것은?",
+    c:["① 기후변화가 농업 생산성에 미치는 영향",
+       "② 개발도상국 청년 농업인의 잠재력과 도전",
+       "③ 선진국의 농업 보조금 정책",
+       "④ 식량 안보를 위한 국제기구의 역할"],
+    a:1, ex:"<strong>주제 근거:</strong> 'young people can take the lead'로 시작해 'young farmers play an important role'과 'young farmers face many challenges'까지, 청년 농업인의 역할과 어려움이 일관된 주제입니다." },
+];
+
+// ════════════════════════════════════
+// STATE
+// ════════════════════════════════════
+let progress = {};
+
+function loadProgress(){
+  try{ const s=localStorage.getItem('rdg7t'); if(s) progress=JSON.parse(s); }catch(e){}
+  renderAll();
+  updateTotal();
+}
+function saveProgress(){
+  try{ localStorage.setItem('rdg7t', JSON.stringify(progress)); }catch(e){}
+}
+
+// ════════════════════════════════════
+// NAV
+// ════════════════════════════════════
+function show(idx){
+  document.querySelectorAll('.type-view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('tv-'+idx).classList.add('active');
+  document.querySelectorAll('.tnav').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  document.querySelectorAll('.bbot').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  window.scrollTo(0,0);
+}
+
+// ════════════════════════════════════
+// RENDER
+// ════════════════════════════════════
+function renderAll(){
+  for(let t=0;t<7;t++) renderType(t);
+}
+
+function renderType(t){
+  const qs=QD.filter(q=>q.t===t);
+  const container=document.getElementById('qs-t'+t);
+  if(!container) return;
+  container.innerHTML='';
+  let correct=0;
+  qs.forEach((q,qi)=>{
+    const gIdx=QD.indexOf(q);
+    const state=progress[gIdx];
+    if(state==='correct') correct++;
+    const div=document.createElement('div');
+    div.className='q-wrap';
+    div.innerHTML=`
+      <div class="q-head">
+        <span class="q-badge" style="background:${getTColor(t,'l')};color:${getTColor(t,'d')}">문제 ${qi+1}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="choices">
+        ${q.c.map((c,ci)=>`<button class="cbtn ${state?(ci===q.a?'correct':(state==='wrong'&&progress['w'+gIdx]===ci?'wrong':'')):''}${state?' disabled':''}" 
+          onclick="checkAns(${gIdx},${ci})" ${state?'disabled':''}>${c}</button>`).join('')}
+      </div>
+      <div class="q-explain ${state?'show':''} ${state==='correct'?'ok':'fail'}" id="ex-${gIdx}">${state?'✅ '+q.ex:''}</div>
+    `;
+    container.appendChild(div);
+  });
+  const sc=document.getElementById('sc-t'+t);
+  if(sc) sc.textContent=correct+' / '+qs.length+' 정답';
+  checkTypeDone(t);
+}
+
+function getTColor(t, shade){
+  const colors = [
+    {l:'var(--blue-l)',d:'var(--blue-d)'},
+    {l:'var(--green-l)',d:'var(--green-d)'},
+    {l:'var(--amber-l)',d:'var(--amber-d)'},
+    {l:'var(--purple-l)',d:'var(--purple-d)'},
+    {l:'var(--teal-l)',d:'var(--teal-d)'},
+    {l:'var(--coral-l)',d:'var(--coral-d)'},
+    {l:'var(--pink-l)',d:'var(--pink-d)'},
+  ];
+  return colors[t][shade];
+}
+
+function checkAns(gIdx, chosen){
+  const q=QD[gIdx];
+  const ok=chosen===q.a;
+  progress[gIdx]=ok?'correct':'wrong';
+  progress['w'+gIdx]=chosen;
+  saveProgress();
+
+  const btns=document.querySelectorAll(`#ex-${gIdx}`).item(0).previousElementSibling.querySelectorAll('.cbtn');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.a) b.classList.add('correct');
+    else if(i===chosen&&!ok) b.classList.add('wrong');
+  });
+  const ex=document.getElementById('ex-'+gIdx);
+  ex.innerHTML='✅ '+q.ex;
+  ex.className='q-explain show '+(ok?'ok':'fail');
+
+  renderTypeScore(q.t);
+  updateTotal();
+}
+
+function renderTypeScore(t){
+  const qs=QD.filter(q=>q.t===t);
+  const correct=qs.filter(q=>progress[QD.indexOf(q)]==='correct').length;
+  const sc=document.getElementById('sc-t'+t);
+  if(sc) sc.textContent=correct+' / '+qs.length+' 정답';
+  checkTypeDone(t);
+}
+
+function checkTypeDone(t){
+  const qs=QD.filter(q=>q.t===t);
+  const answered=qs.filter(q=>progress[QD.indexOf(q)]!==undefined).length;
+  const done=answered===qs.length;
+  const navBtns=document.querySelectorAll('.tnav');
+  if(navBtns[t]) navBtns[t].classList.toggle('done',done);
+}
+
+function resetT(t){
+  const qs=QD.filter(q=>q.t===t);
+  qs.forEach(q=>{ const gi=QD.indexOf(q); delete progress[gi]; delete progress['w'+gi]; });
+  saveProgress();
+  renderType(t);
+  updateTotal();
+}
+
+function updateTotal(){
+  let done=0;
+  for(let t=0;t<7;t++){
+    const qs=QD.filter(q=>q.t===t);
+    const answered=qs.filter(q=>progress[QD.indexOf(q)]!==undefined).length;
+    if(answered===qs.length) done++;
+  }
+  const pct=Math.round((done/7)*100);
+  document.getElementById('total-prog').style.width=pct+'%';
+  document.getElementById('total-label').textContent=done+' / 7 완료';
+}
+
+loadProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공무원 영어 1~4주차 학습 허브</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f6fb;--bg2:#fff;--bg3:#eef1f8;
+  --text:#1a1d26;--text2:#4a5568;--text3:#8a9ab0;
+  --border:#dde3ef;
+  --r:14px;--r2:10px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14161e;--bg2:#1e2130;--bg3:#252836;
+    --text:#eef0f6;--text2:#8a94a8;--text3:#50586a;
+    --border:#2e3348;
+  }
+}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+}
+
+/* ── HEADER ── */
+.header{
+  background:linear-gradient(135deg,#1a5fb4 0%,#6240c8 100%);
+  padding:40px 20px 36px;text-align:center;position:relative;overflow:hidden;
+}
+.header::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.header-badge{
+  display:inline-block;background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.3);border-radius:20px;
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.9);
+  padding:4px 14px;letter-spacing:.08em;margin-bottom:14px;
+  text-transform:uppercase;
+}
+.header h1{font-size:26px;font-weight:800;color:#fff;line-height:1.25;margin-bottom:8px;}
+.header p{font-size:14px;color:rgba(255,255,255,.72);line-height:1.6;}
+.week-chips{display:flex;justify-content:center;gap:6px;margin-top:18px;flex-wrap:wrap;}
+.wchip{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;font-size:12px;color:rgba(255,255,255,.85);padding:5px 14px;font-weight:600;
+}
+
+/* ── MAIN ── */
+.main{max-width:760px;margin:0 auto;padding:28px 16px 60px;}
+
+.section-label{
+  font-size:11px;font-weight:700;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;
+}
+
+/* ── CARD GRID ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+@media(max-width:520px){.grid{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--bg2);border:1.5px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+  text-decoration:none;color:inherit;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+  display:flex;flex-direction:column;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 28px rgba(0,0,0,.1);
+}
+
+.card-top{
+  padding:20px 20px 16px;flex:1;
+}
+.card-icon{
+  width:46px;height:46px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:14px;
+}
+.card-num{
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:6px;opacity:.7;
+}
+.card-title{font-size:16px;font-weight:700;line-height:1.3;margin-bottom:6px;}
+.card-desc{font-size:12px;color:var(--text2);line-height:1.6;}
+
+.card-tags{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;
+}
+.ctag{
+  font-size:10.5px;font-weight:600;padding:3px 9px;
+  border-radius:20px;border:1px solid;
+}
+
+.card-footer{
+  padding:11px 20px;border-top:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--text3);
+}
+.card-footer span{font-weight:600;}
+.card-arrow{font-size:14px;transition:transform .15s;}
+.card:hover .card-arrow{transform:translateX(3px);}
+
+/* 카드별 색상 테마 */
+.card-1 .card-icon{background:#e0ebff;} /* blue */
+@media(prefers-color-scheme:dark){.card-1 .card-icon{background:#0d2040;}}
+.card-1 .card-num{color:#1a5fb4;}
+.card-1:hover{border-color:#3a84e8;}
+.card-1 .ctag{background:#e0ebff;border-color:#b0ccf8;color:#1a5fb4;}
+@media(prefers-color-scheme:dark){
+  .card-1 .ctag{background:#0d2040;border-color:#1a4080;color:#4a9eff;}
+}
+
+.card-2 .card-icon{background:#ede8fd;} /* purple */
+@media(prefers-color-scheme:dark){.card-2 .card-icon{background:#1e1440;}}
+.card-2 .card-num{color:#6240c8;}
+.card-2:hover{border-color:#9070e8;}
+.card-2 .ctag{background:#ede8fd;border-color:#c8b4f8;color:#6240c8;}
+@media(prefers-color-scheme:dark){
+  .card-2 .ctag{background:#1e1440;border-color:#4030a0;color:#9070e8;}
+}
+
+.card-3 .card-icon{background:#d4f5f0;} /* teal */
+@media(prefers-color-scheme:dark){.card-3 .card-icon{background:#061e1c;}}
+.card-3 .card-num{color:#1c7a6e;}
+.card-3:hover{border-color:#30c0a8;}
+.card-3 .ctag{background:#d4f5f0;border-color:#90d8d0;color:#1c7a6e;}
+@media(prefers-color-scheme:dark){
+  .card-3 .ctag{background:#061e1c;border-color:#0d5048;color:#30c0a8;}
+}
+
+.card-4 .card-icon{background:#fef3d0;} /* amber */
+@media(prefers-color-scheme:dark){.card-4 .card-icon{background:#2a1a00;}}
+.card-4 .card-num{color:#c17d11;}
+.card-4:hover{border-color:#e8a030;}
+.card-4 .ctag{background:#fef3d0;border-color:#f0c860;color:#c17d11;}
+@media(prefers-color-scheme:dark){
+  .card-4 .ctag{background:#2a1a00;border-color:#604010;color:#e8a030;}
+}
+
+/* ── 진도 안내 섹션 ── */
+.guide{
+  background:var(--bg2);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:20px;margin-bottom:28px;
+}
+.guide-title{font-size:13.5px;font-weight:700;margin-bottom:14px;}
+.guide-rows{display:flex;flex-direction:column;gap:9px;}
+.guide-row{
+  display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:flex-start;
+  padding:10px 12px;border-radius:var(--r2);
+  background:var(--bg3);border:1px solid var(--border);
+  font-size:12.5px;
+}
+.guide-week{
+  font-size:11px;font-weight:700;padding:3px 0;
+  text-align:center;border-radius:6px;
+  background:linear-gradient(135deg,#1a5fb4,#6240c8);
+  color:#fff;
+}
+.guide-content{color:var(--text2);line-height:1.65;}
+.guide-content strong{color:var(--text);font-weight:600;}
+
+/* ── 학습 팁 ── */
+.tip-box{
+  background:linear-gradient(135deg,rgba(26,95,180,.08),rgba(98,64,200,.08));
+  border:1.5px solid rgba(98,64,200,.2);
+  border-radius:var(--r);padding:18px 20px;
+}
+.tip-box h3{font-size:13px;font-weight:700;margin-bottom:10px;color:#6240c8;}
+@media(prefers-color-scheme:dark){.tip-box h3{color:#9070e8;}}
+.tip-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.tip-list li{
+  font-size:12.5px;color:var(--text2);line-height:1.65;
+  padding-left:16px;position:relative;
+}
+.tip-list li::before{
+  content:'→';position:absolute;left:0;
+  color:#6240c8;font-weight:700;font-size:11px;top:1px;
+}
+@media(prefers-color-scheme:dark){.tip-list li::before{color:#9070e8;}}
+</style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<div class="header">
+  <div class="header-badge">2026 지방직 · 국회직 대비</div>
+  <h1>공무원 영어<br>1~4주차 학습 허브</h1>
+  <p>강의 없이 기출로만 · 하루 90분 · 4개 모듈 완성</p>
+  <div class="week-chips">
+    <div class="wchip">📖 독해 7유형</div>
+    <div class="wchip">📐 문법 8포인트</div>
+    <div class="wchip">🔬 지문 구조</div>
+    <div class="wchip">📚 어휘 200</div>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div class="main">
+
+  <!-- 학습 모듈 카드 -->
+  <div class="section-label">학습 모듈 — 4개</div>
+  <div class="grid">
+
+    <!-- 1. 독해 7유형 -->
+    <a class="card card-1" href="7Point.html">
+      <div class="card-top">
+        <div class="card-icon">📖</div>
+        <div class="card-num">Module 01</div>
+        <div class="card-title">독해 7대 유형<br>완전정복</div>
+        <div class="card-desc">1~4주차 · 풀이 전략 + 연결어 + 기출 지문 실전 연습</div>
+        <div class="card-tags">
+          <span class="ctag">실용문</span>
+          <span class="ctag">논리독해</span>
+          <span class="ctag">빈칸추론</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>7Point.html</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- 2. 문법 8포인트 -->
+    <a class="card card-2" href="8Point.html">
+      <div class="card-top">
+        <div class="card-icon">📐</div>
+        <div class="card-num">Module 02</div>
+        <div class="card-title">문법 8대 포인트</div>
+        <div class="card-desc">1~4주차 기초 문법 완전정복 · 개념 + 예문 + 연습문제</div>
+        <div class="card-tags">
+          <span class="ctag">병렬구조</span>
+          <span class="ctag">완료시제</span>
+          <span class="ctag">분사</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>8Point.html</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- 3. 지문 구조 파악 -->
+    <a class="card card-3" href="Read.html">
+      <div class="card-top">
+        <div class="card-icon">🔬</div>
+        <div class="card-num">Module 03</div>
+        <div class="card-title">기출 지문<br>구조 파악</div>
+        <div class="card-desc">1~4주차 · S·V·O·C·M 문장 성분 분석 + 논리 흐름도 + 연결어 마스터</div>
+        <div class="card-tags">
+          <span class="ctag">문장성분</span>
+          <span class="ctag">연결어</span>
+          <span class="ctag">논리흐름</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Read.html</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- 4. 어휘 200 -->
+    <a class="card card-4" href="Voca200.html">
+      <div class="card-top">
+        <div class="card-icon">📚</div>
+        <div class="card-num">Module 04</div>
+        <div class="card-title">기초 어휘 200</div>
+        <div class="card-desc">공무원 영어 기출 빈출 어휘 완전정복 · 문맥 추론 훈련</div>
+        <div class="card-tags">
+          <span class="ctag">빈출어휘</span>
+          <span class="ctag">문맥추론</span>
+          <span class="ctag">앤키연동</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Voca200.html</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- 주차별 진도 안내 -->
+  <div class="section-label">주차별 권장 진도</div>
+  <div class="guide">
+    <div class="guide-title">1~4주차 학습 순서 가이드</div>
+    <div class="guide-rows">
+      <div class="guide-row">
+        <div class="guide-week">1주차</div>
+        <div class="guide-content">
+          <strong>어휘 200</strong> 기초 1~50개 + <strong>문법 8포인트</strong> 병렬구조·분사 입문
+        </div>
+      </div>
+      <div class="guide-row">
+        <div class="guide-week">2주차</div>
+        <div class="guide-content">
+          <strong>독해 7유형</strong> 실용문 스캐닝 훈련 + <strong>지문 구조</strong> S·V 파악 시작
+        </div>
+      </div>
+      <div class="guide-row">
+        <div class="guide-week">3주차</div>
+        <div class="guide-content">
+          <strong>문법 8포인트</strong> 완료시제·조동사 + <strong>독해 7유형</strong> 빈칸·논리 독해 진입
+        </div>
+      </div>
+      <div class="guide-row">
+        <div class="guide-week">4주차</div>
+        <div class="guide-content">
+          <strong>전 모듈 복습</strong> + 기출 실전 시뮬레이션 · 마인드맵 최종 단권화
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 학습 팁 -->
+  <div class="tip-box">
+    <h3>💡 이 학습 자료 활용 핵심 팁</h3>
+    <ul class="tip-list">
+      <li>하루 90분 기준 — 1블록(전공 기출) 이후 공통 영어 시간에 이 모듈 1개씩 순환</li>
+      <li>이론서 따로 사지 말 것 — 각 모듈의 해설이 강의를 대체한다</li>
+      <li>틀린 문항은 마인드맵 해당 가지에 키워드 추가 후 폰으로 촬영 → 배달 중 복습</li>
+      <li>어휘 200은 문장 통째로 기억하는 것이 단어만 외우는 것보다 3배 오래 남는다</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

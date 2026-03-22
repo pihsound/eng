@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공무원 영어 문법 8대 포인트 | 1~4주차</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff;--bg2:#f7f8fa;--bg3:#eef1f6;--bg4:#e4e8f0;
+  --text:#1a1a1a;--text2:#4a5060;--text3:#8a92a0;
+  --border:#dde2ec;--border2:#c4cad8;
+  --blue:#1a5fb4;--blue2:#3584e4;--blue-l:#ddeeff;--blue-d:#0d3b7a;
+  --green:#2d8a4e;--green-l:#d8f5e3;--green-d:#1a5230;
+  --red:#c0392b;--red-l:#fde8e6;--red-d:#7b2218;
+  --amber:#c17d11;--amber-l:#fef3d0;--amber-d:#6e4700;
+  --purple:#6240c8;--purple-l:#ede8fd;--purple-d:#3a2080;
+  --teal:#1c7a6e;--teal-l:#d4f5f0;--teal-d:#0d4a44;
+  --coral:#b5440e;--coral-l:#fde8dc;--coral-d:#6e2800;
+  --pink:#a0267a;--pink-l:#fce8f4;--pink-d:#601648;
+  --r:10px;--r2:7px;--r3:20px;
+  --shadow:0 2px 12px rgba(0,0,0,.07);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1f26;--bg2:#242830;--bg3:#2c303a;--bg4:#343844;
+    --text:#eef0f4;--text2:#9aa0b0;--text3:#60687a;
+    --border:#333848;--border2:#464e60;
+    --blue:#4a9eff;--blue2:#6ab4ff;--blue-l:#0d2040;--blue-d:#a8d4ff;
+    --green:#4dbd74;--green-l:#0d2818;--green-d:#a8e8c0;
+    --red:#e85c50;--red-l:#2c0e0c;--red-d:#f8b0aa;
+    --amber:#e8a030;--amber-l:#2a1a00;--amber-d:#f8d080;
+    --purple:#9070e8;--purple-l:#1e1440;--purple-d:#c8b8ff;
+    --teal:#30c0a8;--teal-l:#061e1c;--teal-d:#90e0d4;
+    --coral:#e0703a;--coral-l:#2a1208;--coral-d:#f8b890;
+    --pink:#d060a8;--pink-l:#240e1c;--pink-d:#f4a8d8;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* ── HEADER ── */
+.header{background:var(--blue);padding:0}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;flex-wrap:wrap;gap:10px}
+.hdr-title h1{font-size:19px;font-weight:700;color:#fff}
+.hdr-title p{font-size:12px;color:rgba(255,255,255,.72);margin-top:2px}
+.progress-mini{display:flex;align-items:center;gap:10px}
+.prog-bar-wrap{width:120px;height:8px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.prog-bar-fill{height:8px;background:#fff;border-radius:10px;transition:width .4s}
+.prog-label{font-size:12px;color:rgba(255,255,255,.8)}
+
+/* ── POINT NAV (horizontal scroll) ── */
+.point-nav{display:flex;overflow-x:auto;gap:0;background:rgba(0,0,0,.18);scrollbar-width:none}
+.point-nav::-webkit-scrollbar{display:none}
+.pnav-btn{flex:none;padding:10px 14px;border:none;background:transparent;color:rgba(255,255,255,.65);font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .15s}
+.pnav-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+.pnav-btn.active{color:#fff;border-bottom-color:#fff;background:rgba(255,255,255,.12)}
+.pnav-btn .pnum{font-size:10px;display:block;opacity:.7;margin-bottom:1px}
+.pnav-btn.done-tab .pnum::after{content:' ✓'}
+
+/* ── LAYOUT ── */
+.content{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+
+/* ── POINT CARD ── */
+.point-view{display:none}
+.point-view.active{display:block}
+
+.point-header{border-radius:var(--r);padding:18px 20px;margin-bottom:14px;display:flex;align-items:flex-start;gap:14px}
+.point-icon{width:48px;height:48px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.point-hdr-text h2{font-size:18px;font-weight:700}
+.point-hdr-text p{font-size:13px;margin-top:3px;opacity:.8}
+.point-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:var(--r3);margin-top:6px}
+
+/* ── THEORY BOX ── */
+.theory-section{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.section-title{font-size:13px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.rule-box{background:var(--bg2);border-left:4px solid var(--blue);border-radius:0 var(--r2) var(--r2) 0;padding:12px 14px;margin-bottom:10px}
+.rule-box .rule-title{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:5px}
+.rule-box .rule-body{font-size:13px;color:var(--text2);line-height:1.7}
+.rule-box code{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12px;font-family:'Courier New',monospace;color:var(--text)}
+
+.ex-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.ex-table th{background:var(--bg3);padding:7px 10px;text-align:left;font-weight:600;color:var(--text2);border:1px solid var(--border)}
+.ex-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.6}
+.ex-table tr:nth-child(even) td{background:var(--bg2)}
+.tag-o{color:var(--green-d);font-weight:600;background:var(--green-l);padding:1px 5px;border-radius:4px;font-size:11px}
+.tag-x{color:var(--red-d);font-weight:600;background:var(--red-l);padding:1px 5px;border-radius:4px;font-size:11px}
+.tag-key{color:var(--blue-d);font-weight:600;background:var(--blue-l);padding:1px 5px;border-radius:4px;font-size:11px}
+
+.memory-tip{background:var(--amber-l);border:1.5px solid var(--amber);border-radius:var(--r2);padding:12px 14px;margin-top:10px;font-size:13px;color:var(--amber-d);line-height:1.65}
+.memory-tip strong{font-weight:700}
+
+/* ── PRACTICE ── */
+.practice-section{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.q-item{border:1.5px solid var(--border);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px;background:var(--bg2)}
+.q-num{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px}
+.q-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:10px}
+.q-text u{text-decoration:underline;font-weight:600}
+.q-text .blank{display:inline-block;border-bottom:2px solid var(--blue);min-width:80px;text-align:center;color:var(--blue);font-weight:600}
+.choices{display:flex;flex-direction:column;gap:6px}
+.choice-btn{padding:9px 13px;border-radius:var(--r2);border:1.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px;cursor:pointer;text-align:left;transition:all .12s;line-height:1.4}
+.choice-btn:hover:not(:disabled){background:var(--bg3);border-color:var(--border2)}
+.choice-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green-d);font-weight:600}
+.choice-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red-d)}
+.choice-btn:disabled{cursor:default}
+.q-explain{margin-top:10px;padding:10px 12px;background:var(--blue-l);border-radius:var(--r2);font-size:13px;color:var(--blue-d);line-height:1.65;display:none}
+.q-explain.show{display:block}
+.q-explain strong{font-weight:700}
+.q-score-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.q-score-badge{font-size:13px;font-weight:600;padding:5px 14px;border-radius:var(--r3);background:var(--bg3);color:var(--text2);border:1.5px solid var(--border2)}
+.reset-btn{padding:5px 14px;border-radius:var(--r3);border:1.5px solid var(--border2);background:var(--bg);color:var(--text2);font-size:13px;cursor:pointer;font-weight:500}
+.reset-btn:hover{background:var(--bg3)}
+
+/* ── OVERALL QUIZ ── */
+.overall-quiz-view{display:none}
+.overall-quiz-view.active{display:block}
+.oq-header{background:var(--purple-l);border:1.5px solid var(--purple);border-radius:var(--r);padding:16px 20px;margin-bottom:14px}
+.oq-header h2{font-size:17px;font-weight:700;color:var(--purple-d)}
+.oq-header p{font-size:13px;color:var(--purple-d);opacity:.8;margin-top:3px}
+.oq-progress-bar{width:100%;height:8px;background:var(--border);border-radius:10px;overflow:hidden;margin:10px 0 4px}
+.oq-prog-fill{height:8px;background:var(--purple);border-radius:10px;transition:width .3s}
+.oq-counter{font-size:12px;color:var(--text3)}
+.oq-q-box{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:10px;text-align:center}
+.oq-tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--r3);background:var(--purple-l);color:var(--purple-d);margin-bottom:10px;display:inline-block}
+.oq-qtext{font-size:15px;line-height:1.75;text-align:left;margin-top:6px}
+.oq-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.oq-choice{padding:11px 13px;border-radius:var(--r2);border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;cursor:pointer;text-align:left;transition:all .12s}
+.oq-choice:hover:not(:disabled){background:var(--bg2)}
+.oq-choice.correct{background:var(--green-l);border-color:var(--green);color:var(--green-d);font-weight:600}
+.oq-choice.wrong{background:var(--red-l);border-color:var(--red);color:var(--red-d)}
+.oq-choice:disabled{cursor:default}
+.oq-fb{border-radius:var(--r2);padding:12px 14px;font-size:13px;line-height:1.65;display:none;margin-bottom:8px}
+.oq-fb.show{display:block}
+.oq-fb.ok{background:var(--green-l);color:var(--green-d)}
+.oq-fb.fail{background:var(--red-l);color:var(--red-d)}
+.oq-next{width:100%;padding:11px;border-radius:var(--r2);border:1.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;display:none}
+.oq-next.show{display:block}
+.oq-next:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
+.result-box{text-align:center;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:40px 20px}
+.result-box h2{font-size:24px;font-weight:700;color:var(--purple-d)}
+.result-score{font-size:52px;font-weight:800;color:var(--purple);margin:10px 0 4px}
+.result-sub{font-size:14px;color:var(--text3)}
+.result-grade{display:inline-block;font-size:14px;font-weight:700;padding:6px 20px;border-radius:var(--r3);margin-top:12px}
+.result-restart{margin-top:20px;padding:11px 28px;border-radius:var(--r3);border:none;background:var(--purple);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+
+/* ── BOTTOM NAV ── */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--border);display:flex;gap:0;z-index:100;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.bot-btn{flex:1;padding:10px 4px 8px;border:none;background:transparent;color:var(--text3);font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .15s}
+.bot-btn .bico{font-size:18px;line-height:1}
+.bot-btn.active{color:var(--blue)}
+.bot-btn:hover{color:var(--text)}
+
+/* ── HELPERS ── */
+.card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:10px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--r3)}
+.chip-blue{background:var(--blue-l);color:var(--blue-d)}
+.chip-green{background:var(--green-l);color:var(--green-d)}
+.chip-red{background:var(--red-l);color:var(--red-d)}
+.chip-amber{background:var(--amber-l);color:var(--amber-d)}
+hl{background:var(--amber-l);color:var(--amber-d);font-weight:700;padding:1px 4px;border-radius:3px;font-style:normal}
+em.ok{color:var(--green);font-style:normal;font-weight:700}
+em.no{color:var(--red);font-style:normal;font-weight:700;text-decoration:line-through}
+
+@media(max-width:540px){
+  .oq-choices{grid-template-columns:1fr}
+  .point-header{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="hdr-top">
+    <div class="hdr-title">
+      <h1>📐 문법 8대 포인트</h1>
+      <p>1~4주차 기초 문법 완전정복 · 개념 + 예문 + 연습문제</p>
+    </div>
+    <div class="progress-mini">
+      <div class="prog-bar-wrap"><div class="prog-bar-fill" id="total-prog" style="width:0%"></div></div>
+      <span class="prog-label" id="total-prog-label">0 / 8 완료</span>
+    </div>
+  </div>
+  <div class="point-nav" id="point-nav">
+    <button class="pnav-btn active" onclick="showPoint(0)"><span class="pnum">P1</span>병렬구조</button>
+    <button class="pnav-btn" onclick="showPoint(1)"><span class="pnum">P2</span>수일치</button>
+    <button class="pnav-btn" onclick="showPoint(2)"><span class="pnum">P3</span>분사</button>
+    <button class="pnav-btn" onclick="showPoint(3)"><span class="pnum">P4</span>관계사</button>
+    <button class="pnav-btn" onclick="showPoint(4)"><span class="pnum">P5</span>시제</button>
+    <button class="pnav-btn" onclick="showPoint(5)"><span class="pnum">P6</span>조동사</button>
+    <button class="pnav-btn" onclick="showPoint(6)"><span class="pnum">P7</span>가정법</button>
+    <button class="pnav-btn" onclick="showPoint(7)"><span class="pnum">P8</span>부정사/동명사</button>
+    <button class="pnav-btn" onclick="showPoint(8)"><span class="pnum">★</span>종합퀴즈</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════════
+     P1: 병렬 구조
+═══════════════════════════════════════════ -->
+<div class="point-view active" id="pv-0">
+  <div class="point-header" style="background:var(--blue-l);border:1.5px solid var(--blue)">
+    <div class="point-icon" style="background:var(--blue);color:#fff">🔗</div>
+    <div class="point-hdr-text">
+      <h2 style="color:var(--blue-d)">병렬 구조 (Parallel Structure)</h2>
+      <p style="color:var(--blue-d)">and / or / but 로 연결된 항목은 반드시 같은 문법 형태</p>
+      <span class="chip chip-blue">빈출도 ★★★★★</span>
+    </div>
+  </div>
+
+  <div class="theory-section">
+    <div class="section-title">📖 핵심 개념</div>
+    <div class="rule-box">
+      <div class="rule-title">규칙 1 — 등위접속사(and / or / but) 양쪽은 같은 품사·형태</div>
+      <div class="rule-body">
+        동사원형 and 동사원형 / -ing and -ing / to부정사 and to부정사<br>
+        <strong>핵심 판별:</strong> 첫 번째 항목의 형태를 확인하고 나머지가 같은지 체크
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-title">규칙 2 — not only A but also B / both A and B / either A or B</div>
+      <div class="rule-body">상관접속사도 양쪽 A, B가 동일 문법 형태여야 함</div>
+    </div>
+    <table class="ex-table">
+      <tr><th width="50">판정</th><th>문장</th><th>설명</th></tr>
+      <tr><td><span class="tag-x">✕</span></td><td>She likes <em class="no">to swim</em>, running, and <em class="no">to dance</em></td><td>to부정사 ↔ -ing 혼용</td></tr>
+      <tr><td><span class="tag-o">✓</span></td><td>She likes <em class="ok">swimming</em>, running, and <em class="ok">dancing</em></td><td>-ing 통일</td></tr>
+      <tr><td><span class="tag-x">✕</span></td><td>The plan includes reviewing costs and <em class="no">to cut</em> staff</td><td>-ing ↔ to부정사 혼용</td></tr>
+      <tr><td><span class="tag-o">✓</span></td><td>The plan includes reviewing costs and <em class="ok">cutting</em> staff</td><td>-ing 통일</td></tr>
+      <tr><td><span class="tag-x">✕</span></td><td>He not only <em class="no">sings</em> but also <em class="no">to play</em> guitar</td><td>동사 ↔ to부정사</td></tr>
+      <tr><td><span class="tag-o">✓</span></td><td>He not only <em class="ok">sings</em> but also <em class="ok">plays</em> guitar</td><td>동사 통일</td></tr>
+    </table>
+    <div class="memory-tip">
+      <strong>🧠 실전 전략:</strong> 선지에서 밑줄 친 동사 형태를 보면 → and / or / but 앞뒤를 동시에 체크! <br>
+      특히 <code>used to V</code>, <code>begin -ing</code>, <code>continue to V</code> 뒤에서 혼용 오류가 자주 출제됩니다.
+    </div>
+  </div>
+
+  <div class="practice-section">
+    <div class="section-title">✏️ 연습 문제</div>
+    <div class="q-score-row">
+      <span class="q-score-badge" id="sc-0">0 / 4 정답</span>
+      <button class="reset-btn" onclick="resetQ(0)">초기화</button>
+    </div>
+    <div id="qs-0"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     P2: 수일치
+═══════════════════════════════════════════ -->
+<div class="point-view" id="pv-1">
+  <div class="point-header" style="background:var(--green-l);border:1.5px solid var(--green)">
+    <div class="point-icon" style="background:var(--green);color:#fff">🔢</div>
+    <div class="point-hdr-text">
+      <h2 style="color:var(--green-d)">수일치 (Subject-Verb Agreement)</h2>
+      <p style="color:var(--green-d)">핵심 주어를 찾아 동사의 단수/복수를 결정</p>
+      <span class="chip chip-green">빈출도 ★★★★★</span>
+    </div>
+  </div>
+
+  <div class="theory-section">
+    <div class="section-title">📖 핵심 개념</div>
+    <div class="rule-box">
+      <div class="rule-title">규칙 1 — A as well as B → A 기준</div>
+      <div class="rule-body"><code>A as well as B + 동사</code> → 동사는 A의 수에 일치<br>
+      비교: <code>A and B</code>는 복수 취급</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-title">규칙 2 — Neither A nor B / Either A or B → B 기준</div>
+      <div class="rule-body">동사는 <strong>B(가까운 주어)</strong>의 수에 일치</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-title">규칙 3 — 집합명사는 단수 취급</div>
+      <div class="rule-body"><code>the board</code>, <code>the committee</code>, <code>the team</code>, <code>the staff</code> → 단수 동사<br>
+      단, 구성원 개개인을 강조하면 복수 가능 (영국식)</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-title">규칙 4 — 수식어 사이에 숨은 핵심 주어</div>
+      <div class="rule-body"><code>The knowledge of the systems and patterns</code> → 핵심 주어는 <code>knowledge</code>(단수)<br>
+      of 이하 수식어에 속지 말 것!</div>
+    </div>
+    <table class="ex-table">
+      <tr><th>패턴</th><th>기준</th><th>예시</th></tr>
+      <tr><td><code>A as well as B</code></td><td>A</td><td>The teacher, <em class="ok">as well as students</em>, <em class="ok">is</em> ready.</td></tr>
+      <tr><td><code>Neither A nor B</code></td><td>B</td><td>Neither he nor <em class="ok">they are</em> ready.</td></tr>
+      <tr><td><code>Either A or B</code></td><td>B</td><td>Either the manager or <em class="ok">the employees decide</em>.</td></tr>
+      <tr><td>집합명사</td><td>단수</td><td>The committee <em class="ok">has</em> approved the plan.</td></tr>
+      <tr><td>수식어 삽입</td><td>핵심 명사</td><td>The impact of the policies <em class="ok">was</em> significant.</td></tr>
+    </table>
+    <div class="memory-tip">
+      <strong>🧠 빈출 함정:</strong> <code>There is/are</code> 구문 — <code>There is a book and two pens.</code> → 실제로는 <code>There are</code>가 맞음 (복수 주어). 공무원 시험 단골 오류!
+    </div>
+  </div>
+
+  <div class="practice-section">
+    <div class="section-title">✏️ 연습 문제</div>
+    <div class="q-score-row">
+      <span class="q-score-badge" id="sc-1">0 / 4 정답</span>
+      <button class="reset-btn" onclick="resetQ(1)">초기화</button>
+    </div>
+    <div id="qs-1"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     P3: 분사
+═══════════════════════════════════════════ -->
+<div class="point-view" id="pv-2">
+  <div class="point-header" style="background:var(--amber-l);border:1.5px solid var(--amber)">
+    <div class="point-icon" style="background:var(--amber);color:#fff">🔄</div>
+    <div class="point-hdr-text">
+      <h2 style="color:var(--amber-d)">분사 능동/수동 (Participles)</h2>
+      <p style="color:var(--amber-d)">수식받는 명사와 동사의 관계로 능동(-ing) / 수동(p.p.) 판별</p>
+      <span class="chip chip-amber">빈출도 ★★★★☆</span>
+    </div>
+  </div>
+
+  <div class="theory-section">
+    <div class="section-title">📖 핵심 개념</div>
+    <div class="rule-box">
+      <div class="rule-title">핵심 공식 — 명사와 동사의 관계로 판단</div>
+      <div class="rule-body">
+        명사가 동사의 <strong>행위자(주어)</strong> → <code>-ing</code> (현재분사, 능동)<br>
+        명사가 동사의 <strong>대상(목적어)</strong> → <code>p.p.</code> (과거분사, 수동)
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-title">분사구문도 동일 원칙</div>
+      <div class="rule-body">
+        분사의 의미상 주어 = 문장 주어<br>
+        <code>Walking down the street, I met her.</code> → I가 걷는 행위자 → -ing<br>
+        <code>Written in French, the book was hard.</code> → the book이 쓰여진 대상 → p.p.
+      </div>
+    </div>
+    <table class="ex-table">
+      <tr><th>명사</th><th>동사</th><th>관계</th><th>정답</th><th>예시</th></tr>
+      <tr><td>the regulations</td><td>establish</td><td>수동 (규정이 제정됨)</td><td><em class="ok">established</em></td><td>regulations <em class="ok">established</em> years ago</td></tr>
+      <tr><td>a place</td><td>choose</td><td>수동 (장소가 선택됨)</td><td><em class="ok">chosen</em></td><td>a place <em class="ok">chosen</em> for the event</td></tr>
+      <tr><td>the boy</td><td>run</td><td>능동 (소년이 달림)</td><td><em class="ok">running</em></td><td>the boy <em class="ok">running</em> fast</td></tr>
+      <tr><td>the results</td><td>surprise</td><td>수동 (결과가 놀라움)</td><td><em class="ok">surprising</em></td><td><em class="no">surprised</em> results → <em class="ok">surprising</em></td></tr>
+    </table>
+    <div class="memory-tip">
+      <strong>🧠 감정 형용사 함정:</strong><br>
+      <code>interesting / boring / exciting / surprising / confusing</code> → 사물·상황 주어<br>
+      <code>interested / bored / excited / surprised / confused</code> → 사람 주어<br>
+      <em>"The lecture was <em class="ok">interesting</em>. I was <em class="ok">interested</em>."</em>
+    </div>
+  </div>
+
+  <div class="practice-section">
+    <div class="section-title">✏️ 연습 문제</div>
+    <div class="q-score-row">
+      <span class="q-score-badge" id="sc-2">0 / 4 정답</span>
+      <button class="reset-btn" onclick="resetQ(2)">초기화</button>
+    </div>
+    <div id="qs-2"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     P4: 관계사
+═══════════════════════════════════════════ -->
+<div class="point-view" id="pv-3">
+  <div class="point-header" style="background:var(--purple-l);border:1.5px solid var(--purple)">
+    <div class="point-icon" style="background:var(--purple);color:#fff">🔗</div>
+    <div class="point-hdr-text">
+      <h2 style="color:var(--purple-d)">관계사 격 (Relative Pronouns)</h2>
+      <p style="color:var(--purple-d)">관계절 내 빠진 성분을 분석하여 격(주격·목적격·소유격) 결정</p>
+      <span class="chip chip-blue">빈출도 ★★★★☆</span>
+    </div>
+  </div>
+
+  <div class="theory-section">
+    <div class="section-title">📖 핵심 개념</div>
+    <div class="rule-box">
+      <div class="rule-title">판별 3단계</div>
+      <div class="rule-body">
+        <strong>① 관계절 내 빠진 성분 찾기</strong><br>
+        → 주어 없음 = 주격 <code>who / which / that</code><br>
+        → 목적어 없음 = 목적격 <code>who(m) / which / that</code><br>
+        → 소유 관계 = 소유격 <code>whose</code><br><br>
+        <strong>② 선행사 종류 확인</strong><br>
+        → 사람: <code>who / whom / whose</code> | 사물: <code>which / whose</code> | 둘 다: <code>that</code><br><br>
+        <strong>③ 전치사 + 관계대명사</strong><br>
+        → <code>from whom</code>, <code>in which</code> → 전치사 뒤는 목적격 (that 불가)
+      </div>
+    </div>
+    <table class="ex-table">
+      <tr><th>빠진 성분</th><th>격</th><th>예시</th></tr>
+      <tr><td>주어 없음</td><td>주격 who/which</td><td>The scientist <em class="ok">who discovered</em> it won the prize.</td></tr>
+      <tr><td>목적어 없음</td><td>목적격 whom/which</td><td>The book <em class="ok">which I read</em> was excellent.</td></tr>
+      <tr><td>소유 관계</td><td>소유격 whose</td><td>A company <em class="ok">whose CEO resigned</em> lost investors.</td></tr>
+      <tr><td>전치사+관계사</td><td>목적격(전치사 뒤)</td><td>Athens, <em class="ok">from which</em> the name comes.</td></tr>
+    </table>
+    <div class="memory-tip">
+      <strong>🧠 that vs which:</strong> 선행사 앞에 <em>콤마(,)</em>가 있으면 계속적 용법 → <code>which</code>만 사용 (<code>that</code> 불가!)<br>
+      최상급·서수·the very·the only 뒤는 <code>that</code> 선호
+    </div>
+  </div>
+
+  <div class="practice-section">
+    <div class="section-title">✏️ 연습 문제</div>
+    <div class="q-score-row">
+      <span class="q-score-badge" id="sc-3">0 / 4 정답</span>
+      <button class="reset-btn" onclick="resetQ(3)">초기화</button>
+    </div>
+    <div id="qs-3"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     P5: 시제
+═══════════════════════════════════════════ -->
+<div class="point-view" id="pv-4">
+  <div class="point-header" style="background:var(--teal-l);border:1.5px solid var(--teal)">
+    <div class="point-icon" style="background:var(--teal);color:#fff">⏰</div>
+    <div class="point-hdr-text">
+      <h2 style="color:var(--teal-d)">시제 (Tense in Adverbial Clauses)</h2>
+      <p style="color:var(--teal-d)">시간·조건 부사절에서 현재시제가 미래를 대신한다</p>
+      <span class="chip chip-green">빈출도 ★★★☆☆</span>
+    </div>
+  </div>
+
+  <div class="theory-section">
+    <div class="section-title">📖 핵심 개념</div>
+    <div class="rule-box">
+      <div class="rule-title">규칙 — 시간·조건 부사절: 현재시제 = 미래</div>
+      <div class="rule-body">
+        접속사: <code>when / if / before / after / until / as soon as / by the time / once</code><br>
+        부사절 안에서는 <strong>will / shall 사용 불가</strong> → 현재시제로 미래 표현
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-title">주절과 부사절 시제 조합</div>
+      <div class="rule-body">
+        주절 <code>will V</code> ↔ 부사절 <code>현재(V)</code><br>
+        주절 <code>will have p.p.</code> ↔ 부사절 <code>현재완료(have p.p.)</code> 또는 현재
+      </div>
+    </div>
+    <table class="ex-table">
+      <tr><th>판정</th><th>문장</th></tr>
+      <tr><td><span class="tag-x">✕</span></td><td>If it <em class="no">will rain</em> tomorrow, we will cancel the trip.</td></tr>
+      <tr><td><span class="tag-o">✓</span></td><td>If it <em class="ok">rains</em> tomorrow, we will cancel the trip.</td></tr>
+      <tr><td><span class="tag-x">✕</span></td><td>By the time she <em class="no">will arrive</em>, I will have finished.</td></tr>
+      <tr><td><span class="tag-o">✓</span></td><td>By the time she <em class="ok">arrives</em>, I will have finished.</td></tr>
+      <tr><td><span class="tag-o">✓</span></td><td>Once you <em class="ok">have submitted</em> the form, you cannot change it.</td></tr>
+    </table>
+    <div class="memory-tip">
+      <strong>🧠 주의:</strong> 명사절·형용사절에서는 미래에 will을 씁니다.<br>
+      <code>I don't know <em class="ok">if she will come</em>.</code> (if = whether = 명사절 → will 가능)<br>
+      <code>If she <em class="ok">comes</em>, tell me.</code> (조건 부사절 → will 불가)
+    </div>
+  </div>
+
+  <div class="practice-section">
+    <div class="section-title">✏️ 연습 문제</div>
+    <div class="q-score-row">
+      <span class="q-score-badge" id="sc-4">0 / 4 정답</span>
+      <button class="reset-btn" onclick="resetQ(4)">초기화</button>
+    </div>
+    <div id="qs-4"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     P6: 조동사 완료형
+═══════════════════════════════════════════ -->
+<div class="point-view" id="pv-5">
+  <div class="point-header" style="background:var(--coral-l);border:1.5px solid var(--coral)">
+    <div class="point-icon" style="background:var(--coral);color:#fff">💭</div>
+    <div class="point-hdr-text">
+      <h2 style="color:var(--coral-d)">조동사 완료형 (Modal Perfects)</h2>
+      <p style="color:var(--coral-d)">과거 사실에 대한 추측·유감·비판을 조동사 + have p.p.로 표현</p>
+      <span class="chip chip-amber">빈출도 ★★★★☆</span>
+    </div>
+  </div>
+
+  <div class="theory-section">
+    <div class="section-title">📖 핵심 개념</div>
+    <table class="ex-table">
+      <tr><th>표현</th><th>의미</th><th>예시</th></tr>
+      <tr><td><code>must have p.p.</code></td><td>~했음에 틀림없다 (과거 확실)</td><td>She must have left early. (분명 일찍 떠났다)</td></tr>
+      <tr><td><code>may/might have p.p.</code></td><td>~했을지도 모른다 (과거 추측)</td><td>He may have forgotten. (잊었을지도)</td></tr>
+      <tr><td><code>should have p.p.</code></td><td>~했어야 했는데 (과거 의무 불이행·유감)</td><td>You should have told me. (말했어야지)</td></tr>
+      <tr><td><code>could have p.p.</code></td><td>~할 수 있었는데 (과거 가능성 미실현)</td><td>I could have helped. (도울 수 있었는데)</td></tr>
+      <tr><td><code>cannot have p.p.</code></td><td>~했을 리 없다 (과거 강한 부정 추측)</td><td>She cannot have done it. (그랬을 리 없어)</td></tr>
+      <tr><td><code>need not have p.p.</code></td><td>~할 필요 없었는데 (했지만 불필요)</td><td>You needn't have waited. (기다릴 필요 없었는데)</td></tr>
+    </table>
+    <div class="rule-box" style="margin-top:12px">
+      <div class="rule-title">수동태와 결합할 때</div>
+      <div class="rule-body">
+        <code>should have been + p.p.</code> → 과거에 ~되었어야 했는데<br>
+        <code>The policy should have been tested before implementation.</code>
+      </div>
+    </div>
+    <div class="memory-tip">
+      <strong>🧠 시험 함정:</strong> <code>must have p.p.</code>는 "과거 확신"이고, <code>must + V</code>는 "현재 의무"입니다.<br>
+      문맥에서 과거 시점 단서(yesterday, last year, when ~ed)를 찾으면 완료형!
+    </div>
+  </div>
+
+  <div class="practice-section">
+    <div class="section-title">✏️ 연습 문제</div>
+    <div class="q-score-row">
+      <span class="q-score-badge" id="sc-5">0 / 4 정답</span>
+      <button class="reset-btn" onclick="resetQ(5)">초기화</button>
+    </div>
+    <div id="qs-5"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     P7: 가정법
+═══════════════════════════════════════════ -->
+<div class="point-view" id="pv-6">
+  <div class="point-header" style="background:var(--pink-l);border:1.5px solid var(--pink)">
+    <div class="point-icon" style="background:var(--pink);color:#fff">🌀</div>
+    <div class="point-hdr-text">
+      <h2 style="color:var(--pink-d)">가정법 (Conditionals)</h2>
+      <p style="color:var(--pink-d)">현실과 반대되는 상황을 특정 시제 조합으로 표현</p>
+      <span class="chip chip-blue">빈출도 ★★★★☆</span>
+    </div>
+  </div>
+
+  <div class="theory-section">
+    <div class="section-title">📖 핵심 개념</div>
+    <table class="ex-table">
+      <tr><th>종류</th><th>if절</th><th>주절</th><th>의미</th></tr>
+      <tr><td><strong>가정법 과거</strong></td><td>if + 과거동사 (be → were)</td><td>would/could/might + V</td><td>현재 사실의 반대</td></tr>
+      <tr><td><strong>가정법 과거완료</strong></td><td>if + had p.p.</td><td>would/could/might + have p.p.</td><td>과거 사실의 반대</td></tr>
+      <tr><td><strong>혼합 가정법</strong></td><td>if + had p.p.</td><td>would + V (현재)</td><td>과거 원인 → 현재 결과</td></tr>
+      <tr><td><strong>I wish</strong></td><td>wish + 과거동사</td><td>—</td><td>현재 유감</td></tr>
+      <tr><td><strong>I wish</strong></td><td>wish + had p.p.</td><td>—</td><td>과거 유감</td></tr>
+    </table>
+    <div class="rule-box" style="margin-top:12px">
+      <div class="rule-title">도치 가정법 (if 생략)</div>
+      <div class="rule-body">
+        <code>If I were rich</code> → <code><em class="ok">Were I rich</em></code><br>
+        <code>If I had known</code> → <code><em class="ok">Had I known</em></code><br>
+        <code>If it should rain</code> → <code><em class="ok">Should it rain</em></code>
+      </div>
+    </div>
+    <div class="memory-tip">
+      <strong>🧠 be동사 가정법:</strong> 인칭에 관계없이 항상 <code>were</code> 사용<br>
+      <code>If I <em class="ok">were</em> you...</code> / <code>If she <em class="ok">were</em> here...</code><br>
+      (구어에서는 was도 쓰이나 시험에서는 were가 정답)
+    </div>
+  </div>
+
+  <div class="practice-section">
+    <div class="section-title">✏️ 연습 문제</div>
+    <div class="q-score-row">
+      <span class="q-score-badge" id="sc-6">0 / 4 정답</span>
+      <button class="reset-btn" onclick="resetQ(6)">초기화</button>
+    </div>
+    <div id="qs-6"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     P8: 부정사 vs 동명사
+═══════════════════════════════════════════ -->
+<div class="point-view" id="pv-7">
+  <div class="point-header" style="background:var(--green-l);border:1.5px solid var(--green)">
+    <div class="point-icon" style="background:var(--green);color:#fff">⚖️</div>
+    <div class="point-hdr-text">
+      <h2 style="color:var(--green-d)">부정사 vs 동명사 (to-V vs -ing)</h2>
+      <p style="color:var(--green-d)">동사에 따라 목적어로 to부정사 또는 동명사를 취함</p>
+      <span class="chip chip-green">빈출도 ★★★★★</span>
+    </div>
+  </div>
+
+  <div class="theory-section">
+    <div class="section-title">📖 핵심 개념</div>
+    <div class="rule-box">
+      <div class="rule-title">to부정사만 목적어 — 미래 지향적 동사</div>
+      <div class="rule-body">
+        <code>want / hope / wish / decide / plan / expect / promise / refuse / agree / manage / fail</code><br>
+        기억법: <em>"앞으로 하려는 의지·바람"</em> → to (미래 방향)
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-title">동명사만 목적어 — 과거·완료 지향적 동사</div>
+      <div class="rule-body">
+        <code>enjoy / avoid / finish / stop / mind / consider / suggest / recommend / admit / deny / practice / give up / put off</code><br>
+        기억법: <em>"이미 하고 있거나 회피하는 것"</em> → -ing
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-title">둘 다 가능하지만 의미가 달라지는 동사</div>
+      <div class="rule-body">
+        <code>remember to V</code> = 잊지 않고 ~하다 (미래) vs <code>remember -ing</code> = ~했던 것을 기억하다 (과거)<br>
+        <code>forget to V</code> = ~할 것을 잊다 vs <code>forget -ing</code> = ~했던 것을 잊다<br>
+        <code>try to V</code> = ~하려고 노력하다 vs <code>try -ing</code> = 시험 삼아 ~해보다<br>
+        <code>stop to V</code> = ~하려고 멈추다 vs <code>stop -ing</code> = ~하는 것을 멈추다
+      </div>
+    </div>
+    <div class="memory-tip">
+      <strong>🧠 전치사 뒤는 무조건 -ing:</strong><br>
+      <code>be good at <em class="ok">solving</em></code> / <code>instead of <em class="ok">going</em></code> / <code>without <em class="ok">saying</em></code><br>
+      전치사 to 뒤도 -ing: <code>look forward to <em class="ok">seeing</em></code> / <code>be used to <em class="ok">working</em></code>
+    </div>
+  </div>
+
+  <div class="practice-section">
+    <div class="section-title">✏️ 연습 문제</div>
+    <div class="q-score-row">
+      <span class="q-score-badge" id="sc-7">0 / 4 정답</span>
+      <button class="reset-btn" onclick="resetQ(7)">초기화</button>
+    </div>
+    <div id="qs-7"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     종합 퀴즈
+═══════════════════════════════════════════ -->
+<div class="overall-quiz-view" id="pv-8">
+  <div class="oq-header">
+    <h2>★ 8대 포인트 종합 퀴즈</h2>
+    <p>전체 문법 포인트에서 랜덤 출제 · 20문항</p>
+  </div>
+  <div id="oq-body">
+    <div style="text-align:center;padding:30px">
+      <button onclick="startOverallQuiz()" style="padding:14px 36px;font-size:16px;font-weight:700;border:none;background:var(--purple);color:#fff;border-radius:var(--r);cursor:pointer">퀴즈 시작하기</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-bar">
+  <button class="bot-btn active" id="bb-0" onclick="showPoint(0)"><span class="bico">🔗</span>병렬</button>
+  <button class="bot-btn" id="bb-1" onclick="showPoint(1)"><span class="bico">🔢</span>수일치</button>
+  <button class="bot-btn" id="bb-2" onclick="showPoint(2)"><span class="bico">🔄</span>분사</button>
+  <button class="bot-btn" id="bb-3" onclick="showPoint(3)"><span class="bico">🔗</span>관계사</button>
+  <button class="bot-btn" id="bb-4" onclick="showPoint(4)"><span class="bico">⏰</span>시제</button>
+  <button class="bot-btn" id="bb-5" onclick="showPoint(5)"><span class="bico">💭</span>조동사</button>
+  <button class="bot-btn" id="bb-6" onclick="showPoint(6)"><span class="bico">🌀</span>가정법</button>
+  <button class="bot-btn" id="bb-7" onclick="showPoint(7)"><span class="bico">⚖️</span>부/동</button>
+  <button class="bot-btn" id="bb-8" onclick="showPoint(8)"><span class="bico">★</span>종합</button>
+</div>
+
+<script>
+// ════════════════════════════════════
+// QUESTION DATA
+// ════════════════════════════════════
+const QDB = [
+  // P1 병렬구조 (idx 0)
+  { p:0, pt:"병렬 구조",
+    q:"다음 밑줄 친 부분 중 어법상 옳지 않은 것은?<br><br>The committee decided <u>①to restructure</u> its programs, <u>②reviewing</u> the budget carefully, <u>③reducing</u> expenses, and <u>④to allocate</u> more funds.",
+    choices:["① to restructure","② reviewing","③ reducing","④ to allocate"],
+    ans:3, explain:"<strong>병렬 구조 오류.</strong> 앞의 reviewing, reducing이 모두 -ing형이므로 ④도 <em>allocating</em>이어야 합니다. to allocate → allocating" },
+  { p:0, pt:"병렬 구조",
+    q:"빈칸에 가장 적절한 것은?<br><br>She not only writes novels but also _______ short films.",
+    choices:["① to direct","② directing","③ directs","④ direction"],
+    ans:2, explain:"<strong>not only A but also B:</strong> A(writes = 동사 현재형)와 B가 병렬 → <em>directs</em>가 정답. 같은 동사 원형 형태." },
+  { p:0, pt:"병렬 구조",
+    q:"어법상 옳지 않은 것은?<br><br>The plan requires <u>①identifying</u> problems, <u>②analyzing</u> root causes, and <u>③to develop</u> practical solutions.",
+    choices:["① identifying","② analyzing","③ to develop","④ 없음(모두 맞음)"],
+    ans:2, explain:"<strong>병렬 구조 오류.</strong> identifying, analyzing과 병렬을 이루려면 ③도 <em>developing</em>이어야 합니다." },
+  { p:0, pt:"병렬 구조",
+    q:"빈칸에 가장 적절한 것은?<br><br>The new policy aims to reduce costs, _______ efficiency, and improve staff morale.",
+    choices:["① enhance","② enhancing","③ to enhance","④ enhanced"],
+    ans:0, explain:"<strong>to 병렬 구조:</strong> to reduce / to enhance / to improve → to에 연결된 동사원형 나열. <em>enhance</em>가 정답." },
+
+  // P2 수일치 (idx 4)
+  { p:1, pt:"수일치",
+    q:"어법상 옳지 않은 것은?<br><br>The team, as well as individual members, <u>are</u> responsible for the final outcome.",
+    choices:["① are → is","② as well as → and","③ responsible → responsibly","④ 없음(모두 맞음)"],
+    ans:0, explain:"<strong>A as well as B:</strong> 동사는 A(The team = 단수) 기준 → <em>is</em>가 맞습니다." },
+  { p:1, pt:"수일치",
+    q:"빈칸에 가장 적절한 것은?<br><br>Neither the CEO nor the board members _______ approved the budget yet.",
+    choices:["① has","② have","③ having","④ to have"],
+    ans:1, explain:"<strong>Neither A nor B:</strong> 동사는 B(board members = 복수) 기준 → <em>have</em>가 맞습니다." },
+  { p:1, pt:"수일치",
+    q:"빈칸에 가장 적절한 것은?<br><br>The knowledge of modern farming techniques and digital tools _______ essential for young farmers today.",
+    choices:["① are","② were","③ is","④ have been"],
+    ans:2, explain:"<strong>핵심 주어:</strong> The knowledge(단수) — 'of modern farming... tools'는 수식어. → <em>is</em>가 정답." },
+  { p:1, pt:"수일치",
+    q:"어법상 옳지 않은 것은?<br><br>There <u>was</u> several reasons why the project failed.",
+    choices:["① was → were","② several → some","③ why → that","④ 없음(모두 맞음)"],
+    ans:0, explain:"<strong>There + be 수일치:</strong> 실제 주어는 reasons(복수) → <em>were</em>가 맞습니다." },
+
+  // P3 분사 (idx 8)
+  { p:2, pt:"분사",
+    q:"빈칸에 가장 적절한 것은?<br><br>The regulations _______ years ago are no longer sufficient for digital commerce.",
+    choices:["① establishing","② established","③ having established","④ to establish"],
+    ans:1, explain:"<strong>수동 분사:</strong> regulations는 establish의 <em>대상</em>(제정됨) → 과거분사 <em>established</em>. = which were established" },
+  { p:2, pt:"분사",
+    q:"빈칸에 가장 적절한 것은?<br><br>_______ in haste, the report contained numerous errors.",
+    choices:["① Writing","② Written","③ Having writing","④ To write"],
+    ans:1, explain:"<strong>분사구문:</strong> 주어 the report는 write의 대상(쓰여짐) → 수동 분사구문 <em>Written</em>." },
+  { p:2, pt:"분사",
+    q:"어법상 옳지 않은 것은?<br><br>The results of the experiment were very <u>surprised</u>.",
+    choices:["① surprised → surprising","② were → was","③ very → much","④ 없음(모두 맞음)"],
+    ans:0, explain:"<strong>감정 분사:</strong> 주어 The results는 사물 → <em>surprising</em>(놀라운). surprised는 사람 주어에 사용." },
+  { p:2, pt:"분사",
+    q:"빈칸에 가장 적절한 것은?<br><br>The boy _______ at the top of the class received a scholarship.",
+    choices:["① ranking","② ranked","③ to rank","④ ranks"],
+    ans:0, explain:"<strong>능동 분사:</strong> the boy가 rank(순위를 차지하다)의 행위자 → 현재분사 <em>ranking</em>. = who ranked." },
+
+  // P4 관계사 (idx 12)
+  { p:3, pt:"관계사",
+    q:"빈칸에 가장 적절한 것은?<br><br>The scientist _______ research changed our understanding of DNA won the Nobel Prize.",
+    choices:["① who","② whom","③ whose","④ which"],
+    ans:2, explain:"<strong>소유격 관계사:</strong> '과학자의 연구' = 소유 관계 → <em>whose</em>. 뒤에 research(명사)가 바로 따라옴." },
+  { p:3, pt:"관계사",
+    q:"빈칸에 가장 적절한 것은?<br><br>This is the city from _______ the ancient empire took its name.",
+    choices:["① which","② that","③ whom","④ where"],
+    ans:0, explain:"<strong>전치사+관계사:</strong> from 뒤에는 that 불가 → 사물 선행사이므로 <em>which</em>. (from which = 전치사+목적격)" },
+  { p:3, pt:"관계사",
+    q:"어법상 옳지 않은 것은?<br><br>He is the only person <u>which</u> can solve this problem.",
+    choices:["① which → that","② which → who","③ 둘 다 가능","④ 없음(모두 맞음)"],
+    ans:0, explain:"<strong>that 선호:</strong> the only 뒤에는 <em>that</em>이 선호됩니다. 하지만 who도 가능 — 시험에서는 ①이 정답 선지." },
+  { p:3, pt:"관계사",
+    q:"빈칸에 가장 적절한 것은?<br><br>The company, _______ CEO resigned last month, is facing serious financial difficulties.",
+    choices:["① that","② which","③ whose","④ whom"],
+    ans:2, explain:"<strong>소유격:</strong> '회사의 CEO' → 소유 관계 → <em>whose</em>. 선행사가 사물이어도 whose 사용 가능." },
+
+  // P5 시제 (idx 16)
+  { p:4, pt:"시제",
+    q:"빈칸에 가장 적절한 것은?<br><br>If it _______ tomorrow, the outdoor ceremony will be moved indoors.",
+    choices:["① will rain","② would rain","③ rains","④ rained"],
+    ans:2, explain:"<strong>조건 부사절:</strong> if절에서 미래 표현은 현재시제 → <em>rains</em>. will rain은 불가." },
+  { p:4, pt:"시제",
+    q:"빈칸에 가장 적절한 것은?<br><br>By the time she _______ her degree, she will have studied for six years.",
+    choices:["① will complete","② completes","③ completed","④ will have completed"],
+    ans:1, explain:"<strong>by the time 부사절:</strong> 부사절에서 현재시제로 미래 대체 → <em>completes</em>." },
+  { p:4, pt:"시제",
+    q:"어법상 옳은 것은?",
+    choices:["① I don't know if she will come.","② When she will arrive, call me.","③ Unless it will stop raining, stay inside.","④ Once he will sign, it is done."],
+    ans:0, explain:"<strong>명사절 vs 부사절:</strong> ①의 if는 whether와 같은 명사절 → will 가능. ②③④는 모두 시간/조건 부사절 → will 불가." },
+  { p:4, pt:"시제",
+    q:"빈칸에 가장 적절한 것은?<br><br>As soon as the results _______, the team will celebrate.",
+    choices:["① will announce","② announce","③ are announced","④ will be announced"],
+    ans:2, explain:"<strong>as soon as 부사절:</strong> 결과(results)는 발표 '되는' 수동 + 현재시제 → <em>are announced</em>." },
+
+  // P6 조동사 (idx 20)
+  { p:5, pt:"조동사 완료형",
+    q:"빈칸에 가장 적절한 것은?<br><br>She looks exhausted. She _______ worked all night.",
+    choices:["① must have","② should have","③ could have","④ may not have"],
+    ans:0, explain:"<strong>must have p.p.:</strong> 외모(looks exhausted)에서 과거 사실에 대한 강한 확신 → <em>must have</em>." },
+  { p:5, pt:"조동사 완료형",
+    q:"빈칸에 가장 적절한 것은?<br><br>The policy _______ before it was implemented; it had many flaws.",
+    choices:["① should test","② should have been tested","③ must have tested","④ ought to be tested"],
+    ans:1, explain:"<strong>should have been p.p.:</strong> 과거 의무 불이행(실제로 하지 않음) + 수동(정책이 테스트 '되어야') → <em>should have been tested</em>." },
+  { p:5, pt:"조동사 완료형",
+    q:"빈칸에 가장 적절한 것은?<br><br>He _______ the meeting; the manager told him it was cancelled.",
+    choices:["① must attend","② need not have attended","③ should attend","④ may attend"],
+    ans:1, explain:"<strong>need not have p.p.:</strong> '~할 필요가 없었는데 했다' = 불필요한 행동 → <em>need not have attended</em>." },
+  { p:5, pt:"조동사 완료형",
+    q:"빈칸에 가장 적절한 것은?<br><br>I lost my keys. I _______ them in the car.",
+    choices:["① may have left","② must leave","③ should leave","④ will have left"],
+    ans:0, explain:"<strong>may have p.p.:</strong> 과거에 대한 불확실한 추측 → <em>may have left</em>." },
+
+  // P7 가정법 (idx 24)
+  { p:6, pt:"가정법",
+    q:"빈칸에 가장 적절한 것은?<br><br>If I _______ more time, I would finish the project today.",
+    choices:["① have","② had","③ would have","④ will have"],
+    ans:1, explain:"<strong>가정법 과거:</strong> 현재 사실의 반대 → if절에 과거동사 <em>had</em>. 주절 would + V." },
+  { p:6, pt:"가정법",
+    q:"빈칸에 가장 적절한 것은?<br><br>I wish I _______ more carefully to my professor last semester.",
+    choices:["① listen","② listened","③ had listened","④ would listen"],
+    ans:2, explain:"<strong>I wish + 과거완료:</strong> last semester = 과거 시점 → 과거 사실 반대 → <em>had listened</em>." },
+  { p:6, pt:"가정법",
+    q:"빈칸에 가장 적절한 것은?<br><br>_______ I known about the risk, I would not have invested.",
+    choices:["① If","② Had","③ Should","④ Were"],
+    ans:1, explain:"<strong>도치 가정법:</strong> If I had known → if 생략 시 had가 앞으로 → <em>Had I known</em>." },
+  { p:6, pt:"가정법",
+    q:"어법상 옳은 것은?",
+    choices:["① If she would be here, I could ask her.","② If she was here, I could ask her.","③ If she were here, I could ask her.","④ If she is here, I could ask her."],
+    ans:2, explain:"<strong>가정법 과거 be동사:</strong> 인칭 무관 <em>were</em> 사용. was는 구어체로 비공식. 시험에서는 were가 정답." },
+
+  // P8 부정사/동명사 (idx 28)
+  { p:7, pt:"부정사 vs 동명사",
+    q:"빈칸에 가장 적절한 것은?<br><br>The researcher suggested _______ more data before drawing conclusions.",
+    choices:["① to collect","② collecting","③ collect","④ collected"],
+    ans:1, explain:"<strong>suggest + 동명사:</strong> suggest는 동명사만 목적어로 취함 → <em>collecting</em>." },
+  { p:7, pt:"부정사 vs 동명사",
+    q:"빈칸에 가장 적절한 것은?<br><br>She stopped _______ and looked around carefully.",
+    choices:["① to walk","② walking","③ walk","④ walked"],
+    ans:0, explain:"<strong>stop to V vs stop -ing:</strong> '걸음을 멈추고 살피다' = 살피려고 멈추다 → <em>stop to walk</em>. stop walking = 걷는 것을 멈추다(의미 다름)." },
+  { p:7, pt:"부정사 vs 동명사",
+    q:"빈칸에 가장 적절한 것은?<br><br>I look forward to _______ you at the conference next week.",
+    choices:["① see","② seeing","③ have seen","④ to see"],
+    ans:1, explain:"<strong>전치사 to 뒤 동명사:</strong> look forward to는 'to'가 전치사 → 뒤에 -ing → <em>seeing</em>." },
+  { p:7, pt:"부정사 vs 동명사",
+    q:"어법상 옳지 않은 것은?<br><br>He <u>denied stealing</u> the money but <u>admitted to break</u> the window.",
+    choices:["① denied stealing → denied to steal","② admitted to break → admitted breaking","③ 둘 다 옳음","④ 없음(모두 맞음)"],
+    ans:1, explain:"<strong>admit + 동명사:</strong> deny와 admit 모두 동명사만 목적어 → admitted <em>breaking</em>. 'admitted to break'는 오류." },
+];
+
+// ════════════════════════════════════
+// STATE
+// ════════════════════════════════════
+let progress = {};   // {qidx: 'correct'|'wrong'}
+let pDone = new Array(8).fill(false);
+
+// overall quiz
+let oqList=[], oqIdx=0, oqCorrect=0;
+
+function loadProgress(){
+  try{ const s=localStorage.getItem('g8pts'); if(s){ const d=JSON.parse(s); progress=d.progress||{}; } }catch(e){}
+  renderAll();
+  updateTotalProgress();
+}
+function saveProgress(){
+  try{ localStorage.setItem('g8pts', JSON.stringify({progress})); }catch(e){}
+}
+
+// ════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════
+function showPoint(idx){
+  document.querySelectorAll('.point-view, .overall-quiz-view').forEach(el=>el.classList.remove('active'));
+  const target = idx===8 ? document.getElementById('pv-8') : document.getElementById('pv-'+idx);
+  if(target) target.classList.add('active');
+
+  document.querySelectorAll('.pnav-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  document.querySelectorAll('.bot-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  window.scrollTo(0,0);
+}
+
+// ════════════════════════════════════
+// RENDER QUESTIONS
+// ════════════════════════════════════
+function renderAll(){
+  for(let p=0;p<8;p++) renderPoint(p);
+}
+function renderPoint(p){
+  const qs = QDB.filter(q=>q.p===p);
+  const container = document.getElementById('qs-'+p);
+  if(!container) return;
+  container.innerHTML='';
+  let correct=0, answered=0;
+  qs.forEach((q,qi)=>{
+    const globalIdx = QDB.indexOf(q);
+    const state = progress[globalIdx];
+    if(state) answered++;
+    if(state==='correct') correct++;
+    const div=document.createElement('div');
+    div.className='q-item';
+    div.id='qi-'+globalIdx;
+    div.innerHTML=`
+      <div class="q-num">문제 ${qi+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="choices" id="ch-${globalIdx}">
+        ${q.choices.map((c,ci)=>`<button class="choice-btn ${state?(ci===q.ans?'correct':(state==='wrong'&&ci===progress['w'+globalIdx]?'wrong':'')):''}${state?'':''}" 
+          onclick="checkAnswer(${globalIdx},${ci})" ${state?'disabled':''}>${c}</button>`).join('')}
+      </div>
+      <div class="q-explain ${state?'show':''}" id="ex-${globalIdx}">${state?'✅ '+q.explain:''}</div>
+    `;
+    container.appendChild(div);
+  });
+  const total = qs.length;
+  const sc = document.getElementById('sc-'+p);
+  if(sc) sc.textContent = correct+' / '+total+' 정답';
+  checkPointDone(p);
+}
+
+function checkAnswer(gIdx, chosen){
+  const q=QDB[gIdx];
+  const ok = chosen===q.ans;
+  progress[gIdx] = ok?'correct':'wrong';
+  progress['w'+gIdx] = chosen;
+  saveProgress();
+
+  const ch=document.getElementById('ch-'+gIdx);
+  ch.querySelectorAll('.choice-btn').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===chosen&&!ok) b.classList.add('wrong');
+  });
+  const ex=document.getElementById('ex-'+gIdx);
+  ex.innerHTML='✅ '+q.explain;
+  ex.classList.add('show');
+
+  renderPointScore(q.p);
+  updateTotalProgress();
+}
+
+function renderPointScore(p){
+  const qs=QDB.filter(q=>q.p===p);
+  const correct=qs.filter(q=>progress[QDB.indexOf(q)]==='correct').length;
+  const sc=document.getElementById('sc-'+p);
+  if(sc) sc.textContent=correct+' / '+qs.length+' 정답';
+  checkPointDone(p);
+}
+
+function checkPointDone(p){
+  const qs=QDB.filter(q=>q.p===p);
+  const answered=qs.filter(q=>progress[QDB.indexOf(q)]!==undefined).length;
+  pDone[p]=(answered===qs.length);
+  const navBtns=document.querySelectorAll('.pnav-btn');
+  if(navBtns[p]) navBtns[p].classList.toggle('done-tab', pDone[p]);
+}
+
+function resetQ(p){
+  const qs=QDB.filter(q=>q.p===p);
+  qs.forEach(q=>{ const gi=QDB.indexOf(q); delete progress[gi]; delete progress['w'+gi]; });
+  saveProgress();
+  renderPoint(p);
+  updateTotalProgress();
+}
+
+function updateTotalProgress(){
+  const done=pDone.filter(Boolean).length;
+  const pct=Math.round((done/8)*100);
+  document.getElementById('total-prog').style.width=pct+'%';
+  document.getElementById('total-prog-label').textContent=done+' / 8 완료';
+}
+
+// ════════════════════════════════════
+// OVERALL QUIZ
+// ════════════════════════════════════
+function startOverallQuiz(){
+  oqList=[...QDB].sort(()=>Math.random()-.5).slice(0,20);
+  oqIdx=0; oqCorrect=0;
+  renderOQ();
+}
+
+function renderOQ(){
+  const body=document.getElementById('oq-body');
+  if(oqIdx>=oqList.length){
+    const pct=Math.round(oqCorrect/oqList.length*100);
+    let grade, gc;
+    if(pct>=90){grade='🏆 최우수';gc='var(--green)'}
+    else if(pct>=70){grade='👍 우수';gc='var(--blue)'}
+    else if(pct>=50){grade='📚 보통';gc='var(--amber)'}
+    else{grade='💪 분발 필요';gc='var(--red)'}
+    body.innerHTML=`<div class="result-box">
+      <h2>종합 퀴즈 완료!</h2>
+      <div class="result-score" style="color:${gc}">${pct}<span style="font-size:24px">%</span></div>
+      <div class="result-sub">${oqCorrect} / ${oqList.length} 정답</div>
+      <div class="result-grade" style="background:${gc};color:#fff">${grade}</div>
+      <br><button class="result-restart" onclick="startOverallQuiz()">🔄 다시 도전</button>
+    </div>`;
+    return;
+  }
+  const q=oqList[oqIdx];
+  body.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:13px;color:var(--text3)">${oqIdx+1} / ${oqList.length}</span>
+      <span style="font-size:13px;font-weight:600;color:var(--purple-d)">✅ ${oqCorrect}개 정답</span>
+    </div>
+    <div class="oq-progress-bar"><div class="oq-prog-fill" style="width:${Math.round(oqIdx/oqList.length*100)}%"></div></div>
+    <div class="oq-counter" style="text-align:right;margin-bottom:10px">${Math.round(oqIdx/oqList.length*100)}%</div>
+    <div class="oq-q-box">
+      <span class="oq-tag">${q.pt}</span>
+      <div class="oq-qtext">${q.q}</div>
+    </div>
+    <div class="oq-choices">
+      ${q.choices.map((c,i)=>`<button class="oq-choice" onclick="checkOQ(${i})">${c}</button>`).join('')}
+    </div>
+    <div class="oq-fb" id="oq-fb"></div>
+    <button class="oq-next" id="oq-next" onclick="oqNext()">다음 문제 →</button>
+  `;
+}
+
+function checkOQ(chosen){
+  const q=oqList[oqIdx];
+  const ok=chosen===q.ans;
+  if(ok) oqCorrect++;
+  document.querySelectorAll('.oq-choice').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===chosen&&!ok) b.classList.add('wrong');
+  });
+  const fb=document.getElementById('oq-fb');
+  fb.className='oq-fb show '+(ok?'ok':'fail');
+  fb.innerHTML=(ok?'✅ 정답! ':'❌ 오답. ')+q.explain;
+  const nb=document.getElementById('oq-next');
+  if(nb) nb.className='oq-next show';
+}
+
+function oqNext(){ oqIdx++; renderOQ(); }
+
+// ════════════════════════════════════
+// INIT
+// ════════════════════════════════════
+loadProgress();
+</script>
+</body>
+</html>
